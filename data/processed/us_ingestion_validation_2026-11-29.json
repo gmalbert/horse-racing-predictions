@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "generated_at_utc": "2026-11-28T15:33:29.615347+00:00",
+  "generated_at_utc": "2026-11-29T15:34:22.780078+00:00",
   "status": "PASS",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "name": "min_total_runners",
       "ok": true,
-      "message": "789 >= 50"
+      "message": "780 >= 50"
     },
     {
       "name": "min_ml_odds_coverage",
@@ -46,10 +46,10 @@
   ],
   "metrics": {
     "total_races": 85,
-    "total_runners": 789,
+    "total_runners": 780,
     "unique_tracks": 8,
-    "runners_with_ml_odds": 779,
-    "ml_odds_coverage": 0.9873257287705957,
+    "runners_with_ml_odds": 770,
+    "ml_odds_coverage": 0.9871794871794872,
     "historical_median_total_races": 81.5
   },
   "alerts": []
