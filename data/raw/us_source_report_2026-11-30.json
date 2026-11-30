@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
-  "generated_at_utc": "2026-11-29T15:34:22.586431+00:00",
-  "elapsed_seconds": 137.0,
+  "generated_at_utc": "2026-11-30T19:04:09.465975+00:00",
+  "elapsed_seconds": 121.2,
   "pipeline_runs": {
     "t1_all": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-11-30 --days 1",
@@ -404,7 +404,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300048-BFI 1795966328 1324140421\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120027-DFW 1796065333 2166916402\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-01-2026?header=Y",
@@ -413,7 +413,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300079-BFI 1795966329 3801217645\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120107-DFW 1796065333 1226193297\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-07-2026?header=Y",
@@ -422,7 +422,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300113-BFI 1795966329 446167428\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120053-DFW 1796065334 3698082462\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-08-2026?header=Y",
@@ -431,7 +431,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300077-BFI 1795966329 570246390\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120040-DFW 1796065334 1373784286\nVarnish cache server"
           }
         ],
         "race_section_count": 0
