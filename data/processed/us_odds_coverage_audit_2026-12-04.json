@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "generated_at_utc": "2026-12-04T14:50:39.127448+00:00",
+  "sources": {
+    "us_racecards": {
+      "path": "data/raw/us_racecards_2026-12-04.json",
+      "available": true,
+      "races": 100,
+      "coverage": 0.9853932584269663,
+      "total_runners": 890,
+      "runners_with_odds": 877
+    },
+    "nyra_entries": {
+      "path": "data/raw/nyra_entries_2026-12-04.json",
+      "available": true,
+      "races": 8,
+      "coverage": 1.0,
+      "total_runners": 74,
+      "runners_with_odds": 74
+    },
+    "oddsportal": {
+      "path": "data/raw/oddsportal_us_2026-12-04.json",
+      "available": false,
+      "races": 0,
+      "coverage": 0.0
+    }
+  },
+  "fallback_hierarchy": [
+    "1) us_racecards_<date>.json (TVG/graphql ml_odds)",
+    "2) nyra_entries_<date>.json (NYRA ml_odds where available)",
+    "3) oddsportal_us_<date>.json (major stakes only)",
+    "4) last-known odds snapshot from previous day (stale flag required)"
+  ],
+  "alerts": [],
+  "status": "PASS"
+}
