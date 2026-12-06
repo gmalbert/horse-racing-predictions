@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "generated_at_utc": "2026-12-06T15:40:35.473432+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "racecards_file_exists",
+      "ok": true,
+      "message": "data/raw/us_racecards_2026-12-07.json"
+    },
+    {
+      "name": "source_report_exists",
+      "ok": true,
+      "message": "data/raw/us_source_report_2026-12-07.json"
+    },
+    {
+      "name": "min_total_races",
+      "ok": true,
+      "message": "51 >= 8"
+    },
+    {
+      "name": "min_total_runners",
+      "ok": true,
+      "message": "431 >= 50"
+    },
+    {
+      "name": "min_ml_odds_coverage",
+      "ok": true,
+      "message": "97.7% >= 50.0%"
+    },
+    {
+      "name": "coverage_drift_guard",
+      "ok": true,
+      "message": "today=51 vs median=78.5, min_allowed=39.2"
+    },
+    {
+      "name": "harness_source_coverage",
+      "ok": true,
+      "message": "23 harness races; collection failures: none"
+    },
+    {
+      "name": "source_report_total_matches_racecards",
+      "ok": true,
+      "message": "report_total=51, racecards_total=51"
+    }
+  ],
+  "metrics": {
+    "total_races": 51,
+    "total_runners": 431,
+    "unique_tracks": 5,
+    "runners_with_ml_odds": 421,
+    "ml_odds_coverage": 0.9767981438515081,
+    "historical_median_total_races": 78.5
+  },
+  "alerts": []
+}
