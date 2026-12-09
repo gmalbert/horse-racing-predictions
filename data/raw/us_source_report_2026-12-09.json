@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
-  "generated_at_utc": "2026-12-08T18:15:55.482510+00:00",
-  "elapsed_seconds": 89.0,
+  "generated_at_utc": "2026-12-09T20:48:19.425426+00:00",
+  "elapsed_seconds": 100.0,
   "pipeline_runs": {
     "t1_all": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-12-09 --days 1",
@@ -357,7 +357,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300058-BFI 1796753669 1823518092\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-iad-kcgs7200125-IAD 1796849207 819004024\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
@@ -366,7 +366,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300049-BFI 1796753669 2494960978\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-iad-kiad7000135-IAD 1796849207 2332916920\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
@@ -375,7 +375,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300084-BFI 1796753669 1862833877\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-iad-kcgs7200152-IAD 1796849207 3558172180\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
@@ -384,7 +384,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-krnt7300110-BFI 1796753669 784861265\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-iad-kcgs7200084-IAD 1796849207 3752254803\nVarnish cache server"
           }
         ],
         "race_section_count": 0
@@ -653,6 +653,15 @@
             "url": "https://runaces.com/racing/live-racing/",
             "final_url": "https://runaces.com/racing/live-racing/",
             "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": ""
+          },
+          {
+            "url": "https://runaces.com/racing/live-racing/",
+            "final_url": "https://runaces.com/racing/live-racing/",
+            "transport": "browser",
             "status_code": 200,
             "error_kind": null,
             "error": null,
@@ -941,6 +950,15 @@
             "url": "https://www.oaklawn.com/",
             "final_url": "https://www.oaklawn.com/",
             "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": ""
+          },
+          {
+            "url": "https://www.oaklawn.com/",
+            "final_url": "https://www.oaklawn.com/",
+            "transport": "browser",
             "status_code": 200,
             "error_kind": null,
             "error": null,
