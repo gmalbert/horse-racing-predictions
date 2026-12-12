@@ -85,12 +85,14 @@ def export(for_date=None):
         _write([], "No dated GB or US predictions in the next seven days; historical files were not substituted", status="pipeline_pending")
         return
 
-    candidates, priced = [], 0
+    candidates, priced, withheld_past_rows = [], 0, 0
     for row in rows:
         try:
             day = date.fromisoformat(str(row.get("date", ""))[:10])
         except ValueError:
             continue
+        if day < for_date:
+            withheld_past_rows += 1
         if not for_date <= day <= for_date + timedelta(days=7):
             continue
         probability = _safe_float(row.get("win_probability"))
@@ -131,6 +133,8 @@ def export(for_date=None):
         counts[race] += 1
         bets.append(bet)
     notes = []
+    if withheld_past_rows:
+        notes.append(f"{withheld_past_rows} past-event rows withheld from current recommendations")
     if not priced:
         notes.append("No usable source market prices; model fair odds are excluded")
     if not any(name.startswith("predictions_") for name in sources):
