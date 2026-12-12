@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
-  "generated_at_utc": "2026-12-11T23:25:24.020236+00:00",
-  "elapsed_seconds": 135.8,
+  "generated_at_utc": "2026-12-12T22:03:16.911566+00:00",
+  "elapsed_seconds": 125.4,
   "pipeline_runs": {
     "t1_all": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-12-12 --days 1",
@@ -89,7 +89,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+            "response_excerpt": "Attention Required! | Cloudflare\nPlease enable cookies.\nSorry, you have been blocked\nYou are unable to access\ncnty.com\nWhy have I been blocked?\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\nWhat can I do to resolve this?\nYou can email the site owner to let them know "
           }
         ],
         "race_section_count": 0
@@ -233,11 +233,10 @@
             "url": "https://www.hollywoodpnrc.com/racing",
             "final_url": "https://www.pennentertainment.com/hollywood-grantville/racing",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
+            "status_code": 403,
+            "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "",
-            "card_status": "unsupported_source"
+            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
           }
         ],
         "race_section_count": 0
@@ -621,6 +620,15 @@
             "status_code": 200,
             "error_kind": null,
             "error": null,
+            "response_excerpt": ""
+          },
+          {
+            "url": "https://runaces.com/racing/live-racing/",
+            "final_url": "https://runaces.com/racing/live-racing/",
+            "transport": "browser",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
             "response_excerpt": "",
             "card_status": "unsupported_source"
           }
@@ -647,11 +655,10 @@
             "url": "https://www.plainridgeparkcasino.com/racing",
             "final_url": "https://www.pennentertainment.com/plainridge-park/racing",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
+            "status_code": 403,
+            "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "",
-            "card_status": "unsupported_source"
+            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
           }
         ],
         "race_section_count": 0
@@ -963,7 +970,7 @@
             "card_status": "ok"
           }
         ],
-        "race_section_count": 9
+        "race_section_count": 7
       },
       {
         "group": "T2-H",
@@ -1085,17 +1092,17 @@
     "nyra_races": 10,
     "t1_races": 67,
     "t2_tb_races": 31,
-    "t2_h_races": 23,
+    "t2_h_races": 21,
     "t3_races": 0,
-    "total_races": 131
+    "total_races": 129
   },
   "attempted_source_counts": {
     "nyra_races": 10,
     "t1_races": 67,
     "t2_tb_races": 31,
-    "t2_h_races": 23,
+    "t2_h_races": 21,
     "t3_races": 0,
-    "total_races": 131
+    "total_races": 129
   },
   "fallback_used": false,
   "json_discovery_summary": null,
