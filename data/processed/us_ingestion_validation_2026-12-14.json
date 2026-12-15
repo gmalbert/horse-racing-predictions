@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
-  "generated_at_utc": "2026-12-13T21:28:52.069161+00:00",
-  "status": "PASS",
+  "generated_at_utc": "2026-12-15T01:30:45.508541+00:00",
+  "status": "PARTIAL",
   "checks": [
     {
       "name": "racecards_file_exists",
@@ -16,41 +16,43 @@
     {
       "name": "min_total_races",
       "ok": true,
-      "message": "43 >= 8"
+      "message": "37 >= 8"
     },
     {
       "name": "min_total_runners",
       "ok": true,
-      "message": "393 >= 50"
+      "message": "330 >= 50"
     },
     {
       "name": "min_ml_odds_coverage",
       "ok": true,
-      "message": "95.4% >= 50.0%"
+      "message": "95.5% >= 50.0%"
     },
     {
       "name": "coverage_drift_guard",
-      "ok": true,
-      "message": "today=43 vs median=75.5, min_allowed=37.8"
+      "ok": false,
+      "message": "today=37 vs median=75.5, min_allowed=37.8"
     },
     {
       "name": "harness_source_coverage",
       "ok": true,
-      "message": "23 harness races; collection failures: none"
+      "message": "17 harness races; collection failures: none"
     },
     {
       "name": "source_report_total_matches_racecards",
       "ok": true,
-      "message": "report_total=43, racecards_total=43"
+      "message": "report_total=37, racecards_total=37"
     }
   ],
   "metrics": {
-    "total_races": 43,
-    "total_runners": 393,
+    "total_races": 37,
+    "total_runners": 330,
     "unique_tracks": 4,
-    "runners_with_ml_odds": 375,
-    "ml_odds_coverage": 0.9541984732824428,
+    "runners_with_ml_odds": 315,
+    "ml_odds_coverage": 0.9545454545454546,
     "historical_median_total_races": 75.5
   },
-  "alerts": []
+  "alerts": [
+    "Coverage drift detected: race volume significantly below recent baseline."
+  ]
 }
