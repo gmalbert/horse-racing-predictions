@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
-  "generated_at_utc": "2026-12-16T17:11:43.612319+00:00",
-  "elapsed_seconds": 153.3,
+  "generated_at_utc": "2026-12-17T12:59:49.717006+00:00",
+  "elapsed_seconds": 251.6,
   "pipeline_runs": {
     "t1_all": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-12-17 --days 1",
@@ -105,10 +105,11 @@
             "url": "https://www.hollywoodcasinocharlestown.com/racing",
             "final_url": "https://www.pennentertainment.com/hollywood-charles-town/racing",
             "transport": "http",
-            "status_code": 403,
-            "error_kind": "blocked",
+            "status_code": 200,
+            "error_kind": null,
             "error": null,
-            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
           }
         ],
         "race_section_count": 0
@@ -149,7 +150,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "Attention Required! | Cloudflare\nPlease enable cookies.\nSorry, you have been blocked\nYou are unable to access\ncnty.com\nWhy have I been blocked?\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\nWhat can I do to resolve this?\nYou can email the site owner to let them know "
+            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
           }
         ],
         "race_section_count": 0
@@ -313,10 +314,11 @@
             "url": "https://www.hollywoodpnrc.com/racing",
             "final_url": "https://www.pennentertainment.com/hollywood-grantville/racing",
             "transport": "http",
-            "status_code": 403,
-            "error_kind": "blocked",
+            "status_code": 200,
+            "error_kind": null,
             "error": null,
-            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
           }
         ],
         "race_section_count": 0
@@ -492,7 +494,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400114-BFI 1797440953 3195658065\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060031-HHR 1797512141 3178934960\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
@@ -501,7 +503,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400067-BFI 1797440953 1016431116\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060020-HHR 1797512141 2921067028\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
@@ -510,7 +512,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400033-BFI 1797440953 971431335\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060049-HHR 1797512142 1538832902\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
@@ -519,7 +521,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400091-BFI 1797440953 2122855632\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060020-HHR 1797512142 2921071684\nVarnish cache server"
           }
         ],
         "race_section_count": 0
@@ -602,15 +604,6 @@
             "status_code": 200,
             "error_kind": null,
             "error": null,
-            "response_excerpt": ""
-          },
-          {
-            "url": "https://deltadowns.boydgaming.com/racing/racing-information",
-            "final_url": "https://deltadowns.boydgaming.com/racing/racing-information",
-            "transport": "browser",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
             "response_excerpt": "",
             "card_status": "unsupported_source"
           },
@@ -662,15 +655,6 @@
             "status_code": 200,
             "error_kind": null,
             "error": null,
-            "response_excerpt": ""
-          },
-          {
-            "url": "https://evangelinedowns.boydgaming.com/racing",
-            "final_url": "https://evangelinedowns.boydgaming.com/racing",
-            "transport": "browser",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
             "response_excerpt": "",
             "card_status": "unsupported_source"
           }
@@ -710,10 +694,11 @@
             "url": "https://www.ziaparkcasino.com/racing",
             "final_url": "https://www.pennentertainment.com/zia-park/racing",
             "transport": "http",
-            "status_code": 403,
-            "error_kind": "blocked",
+            "status_code": 200,
+            "error_kind": null,
             "error": null,
-            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
           }
         ],
         "race_section_count": 0
@@ -768,13 +753,29 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "date_not_listed"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Nfld (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe2bc176350>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe2bc1a3510>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://mgmnorthfieldpark.mgmresorts.com/en/racing.html",
@@ -801,13 +802,29 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "track_not_in_current_listing"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=ScD (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe2bc194210>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe2bc197110>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.caesars.com/scioto-downs/racing",
@@ -839,23 +856,27 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "date_link_found"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=RcR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe2bc196910>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
-            "url": "https://m.ustrotting.com/entriesandresults/racecardbytrack.cfm?race_card_id=94229",
-            "final_url": "https://m.ustrotting.com/entriesandresults/racecardbytrack.cfm?race_card_id=94229",
-            "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "ok"
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://harness.drf.com/entries/entryDetails/id/RCR/country/USA/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
           }
         ],
         "race_section_count": 13
@@ -868,27 +889,34 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "track_not_in_current_listing"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Aces (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe2bc195d10>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
-            "url": "https://runaces.com/racing/live-racing/",
-            "final_url": "https://runaces.com/racing/live-racing/",
-            "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": ""
-          },
-          {
-            "url": "https://runaces.com/racing/live-racing/",
-            "final_url": "https://runaces.com/racing/live-racing/",
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces",
             "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe2bc1b60d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://runaces.com/racing/live-racing/",
+            "final_url": "https://runaces.com/racing/live-racing/",
+            "transport": "http",
             "status_code": 200,
             "error_kind": null,
             "error": null,
@@ -906,22 +934,39 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "track_not_in_current_listing"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=PRc (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe2ab4a6f90>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe2ab4cf490>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.plainridgeparkcasino.com/racing",
             "final_url": "https://www.pennentertainment.com/plainridge-park/racing",
             "transport": "http",
-            "status_code": 403,
-            "error_kind": "blocked",
+            "status_code": 200,
+            "error_kind": null,
             "error": null,
-            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
           }
         ],
         "race_section_count": 0
@@ -934,13 +979,29 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "track_not_in_current_listing"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=CalX (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe2abf5e590>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe2ab591d50>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://calxharness.com/",
@@ -998,6 +1059,46 @@
           {
             "url": "https://www.gulfstreampark.com/",
             "final_url": "https://www.gulfstreampark.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-17/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-17/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-17/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-17/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-17/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-17/",
             "transport": "http",
             "status_code": 200,
             "error_kind": null,
@@ -1168,15 +1269,6 @@
             "status_code": 200,
             "error_kind": null,
             "error": null,
-            "response_excerpt": ""
-          },
-          {
-            "url": "https://www.oaklawn.com/",
-            "final_url": "https://www.oaklawn.com/",
-            "transport": "browser",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
             "response_excerpt": "",
             "card_status": "unsupported_source"
           }
@@ -1287,23 +1379,27 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "date_link_found"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=M (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f21aae25550>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
-            "url": "https://m.ustrotting.com/entriesandresults/racecardbytrack.cfm?race_card_id=94230",
-            "final_url": "https://m.ustrotting.com/entriesandresults/racecardbytrack.cfm?race_card_id=94230",
-            "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "ok"
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://harness.drf.com/entries/entryDetails/id/M/country/USA/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
           }
         ],
         "race_section_count": 10
@@ -1316,23 +1412,27 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "date_link_found"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=YR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f21b885eb50>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
-            "url": "https://m.ustrotting.com/entriesandresults/racecardbytrack.cfm?race_card_id=94219",
-            "final_url": "https://m.ustrotting.com/entriesandresults/racecardbytrack.cfm?race_card_id=94219",
-            "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "ok"
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://harness.drf.com/entries/entryDetails/id/YR/country/USA/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
           }
         ],
         "race_section_count": 9
@@ -1345,13 +1445,29 @@
         "pages_tried": [
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP",
-            "final_url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP",
             "transport": "http",
-            "status_code": 200,
-            "error_kind": null,
-            "error": null,
-            "response_excerpt": "",
-            "card_status": "track_not_in_current_listing"
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=HoP (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f21a97d36d0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-17-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f21a943e010>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.caesars.com/harrahs-hoosier-park/racing",
@@ -1567,10 +1683,11 @@
           "url": "https://www.hollywoodcasinocharlestown.com/racing",
           "final_url": "https://www.pennentertainment.com/hollywood-charles-town/racing",
           "transport": "http",
-          "status_code": 403,
-          "error_kind": "blocked",
+          "status_code": 200,
+          "error_kind": null,
           "error": null,
-          "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
         }
       ],
       "race_section_count": 0
@@ -1611,7 +1728,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "Attention Required! | Cloudflare\nPlease enable cookies.\nSorry, you have been blocked\nYou are unable to access\ncnty.com\nWhy have I been blocked?\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\nWhat can I do to resolve this?\nYou can email the site owner to let them know "
+          "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
         }
       ],
       "race_section_count": 0
@@ -1775,10 +1892,11 @@
           "url": "https://www.hollywoodpnrc.com/racing",
           "final_url": "https://www.pennentertainment.com/hollywood-grantville/racing",
           "transport": "http",
-          "status_code": 403,
-          "error_kind": "blocked",
+          "status_code": 200,
+          "error_kind": null,
           "error": null,
-          "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
         }
       ],
       "race_section_count": 0
@@ -1954,7 +2072,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400114-BFI 1797440953 3195658065\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060031-HHR 1797512141 3178934960\nVarnish cache server"
         },
         {
           "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
@@ -1963,7 +2081,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400067-BFI 1797440953 1016431116\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060020-HHR 1797512141 2921067028\nVarnish cache server"
         },
         {
           "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
@@ -1972,7 +2090,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400033-BFI 1797440953 971431335\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060049-HHR 1797512142 1538832902\nVarnish cache server"
         },
         {
           "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
@@ -1981,7 +2099,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-bfi-kbfi7400091-BFI 1797440953 2122855632\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060020-HHR 1797512142 2921071684\nVarnish cache server"
         }
       ],
       "race_section_count": 0
@@ -2064,15 +2182,6 @@
           "status_code": 200,
           "error_kind": null,
           "error": null,
-          "response_excerpt": ""
-        },
-        {
-          "url": "https://deltadowns.boydgaming.com/racing/racing-information",
-          "final_url": "https://deltadowns.boydgaming.com/racing/racing-information",
-          "transport": "browser",
-          "status_code": 200,
-          "error_kind": null,
-          "error": null,
           "response_excerpt": "",
           "card_status": "unsupported_source"
         },
@@ -2124,15 +2233,6 @@
           "status_code": 200,
           "error_kind": null,
           "error": null,
-          "response_excerpt": ""
-        },
-        {
-          "url": "https://evangelinedowns.boydgaming.com/racing",
-          "final_url": "https://evangelinedowns.boydgaming.com/racing",
-          "transport": "browser",
-          "status_code": 200,
-          "error_kind": null,
-          "error": null,
           "response_excerpt": "",
           "card_status": "unsupported_source"
         }
@@ -2172,10 +2272,11 @@
           "url": "https://www.ziaparkcasino.com/racing",
           "final_url": "https://www.pennentertainment.com/zia-park/racing",
           "transport": "http",
-          "status_code": 403,
-          "error_kind": "blocked",
+          "status_code": 200,
+          "error_kind": null,
           "error": null,
-          "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
         }
       ],
       "race_section_count": 0
@@ -2254,6 +2355,46 @@
         {
           "url": "https://www.gulfstreampark.com/",
           "final_url": "https://www.gulfstreampark.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-17/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-17/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-17/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-17/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-17/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-17/",
           "transport": "http",
           "status_code": 200,
           "error_kind": null,
@@ -2421,15 +2562,6 @@
           "url": "https://www.oaklawn.com/",
           "final_url": "https://www.oaklawn.com/",
           "transport": "http",
-          "status_code": 200,
-          "error_kind": null,
-          "error": null,
-          "response_excerpt": ""
-        },
-        {
-          "url": "https://www.oaklawn.com/",
-          "final_url": "https://www.oaklawn.com/",
-          "transport": "browser",
           "status_code": 200,
           "error_kind": null,
           "error": null,

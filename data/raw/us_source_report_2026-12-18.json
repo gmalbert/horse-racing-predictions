@@ -1,0 +1,2705 @@
+{
+  "date": "2026-12-18",
+  "generated_at_utc": "2026-12-17T13:04:11.567016+00:00",
+  "elapsed_seconds": 261.6,
+  "pipeline_runs": {
+    "t1_all": {
+      "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-12-18 --days 1",
+      "returncode": 1,
+      "stdout_tail": "Saved pipeline report: /home/runner/work/horse-racing-predictions/horse-racing-predictions/data/raw/us_t1_all/t1_all_pipeline_report_2026-12-18.json\n2026-12-18: FAILED (TB=False QH=False H=True)",
+      "stderr_tail": "",
+      "timed_out": false
+    },
+    "nyra": {
+      "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/fetch_nyra_entries.py --date 2026-12-18 --tracks BEL AQU SAR",
+      "returncode": 0,
+      "stdout_tail": "============================================================\nFetching NYRA Entries for 2026-12-18\nTracks: ['BEL', 'AQU', 'SAR']\n============================================================\n  [BEL] Fetching: https://www.nyra.com/belmont/racing/entries/?day=2026-12-18&limit=entries\n  [BEL] Got 10 race blocks\n  [AQU] Fetching: https://www.nyra.com/aqueduct/racing/entries/?day=2026-12-18&limit=entries\n  [AQU] Got 0 race blocks\n  [SAR] Fetching: https://www.nyra.com/saratoga/racing/entries/?day=2026-12-18&limit=entries\n  [SAR] Got 0 race blocks\n  Saved -> /home/runner/work/horse-racing-predictions/horse-racing-predictions/data/raw/nyra_entries_2026-12-18.json\n\nDone \u2014 10 race blocks, 107 runners fetched",
+      "stderr_tail": "",
+      "timed_out": false
+    }
+  },
+  "groups": {
+    "T1": [
+      {
+        "group": "T1-TB",
+        "track_code": "TAM",
+        "track_name": "Tampa Bay Downs",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/TAM121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/TAM121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/TAM121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.tampabaydowns.com/racing/entries/",
+            "final_url": "https://www.tampabaydowns.com/racing/entries/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.tampabaydowns.com/racing/betting/entries/",
+            "final_url": "https://www.tampabaydowns.com/racing/betting/entries/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "CT",
+        "track_name": "Charles Town",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/CT121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/CT121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/CT121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/CT121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/CT121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/CT121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/CT121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.hollywoodcasinocharlestown.com/racing",
+            "final_url": "https://www.pennentertainment.com/hollywood-charles-town/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "MNR",
+        "track_name": "Mountaineer",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/MNR121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/MNR121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/MNR121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.cnty.com/mountaineer/racing/",
+            "final_url": "https://www.cnty.com/mountaineer/racing/",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "CBY",
+        "track_name": "Canterbury Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/CBY121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/CBY121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/CBY121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.canterburypark.com/racing/",
+            "final_url": "https://www.canterburypark.com/racing/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "PID",
+        "track_name": "Presque Isle Downs",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/PID121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/PID121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/PID121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/PID121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/PID121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/PID121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/PID121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.presqueisledowns.com/race-information/",
+            "final_url": "https://www.presqueisledowns.com/race-information/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "PRX",
+        "track_name": "Parx",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/PRX121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/PRX121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/PRX121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.parxracing.com/",
+            "final_url": "https://www.parxracing.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "PEN",
+        "track_name": "Penn National",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/PEN121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/PEN121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/PEN121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.hollywoodpnrc.com/racing",
+            "final_url": "https://www.pennentertainment.com/hollywood-grantville/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "ELP",
+        "track_name": "Ellis Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/ELP121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/ELP121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/ELP121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.ellisparkowensborogaming.com/racing/",
+            "final_url": "https://www.ellisparkowensborogaming.com/racing/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "LS",
+        "track_name": "Lone Star Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/LS121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/LS121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/LS121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/LS121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/LS121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/LS121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/LS121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.lonestarpark.com/entries/",
+            "final_url": "https://www.lonestarpark.com/entries/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-TB",
+        "track_code": "HOU",
+        "track_name": "Sam Houston",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/HOU121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/HOU121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/HOU121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.shrp.com/racing",
+            "final_url": "https://www.shrp.com/racing",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-QH",
+        "track_code": "LA",
+        "track_name": "Los Alamitos",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/LA121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/LA121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/LA121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/LA121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/LA121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/LA121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/LA121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.losalamitos.com/ECE.aspx?ver=1",
+            "final_url": "https://www.losalamitos.com/ECE.aspx?ver=1",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060020-HHR 1797512393 2926168058\nVarnish cache server"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060035-HHR 1797512393 1846671798\nVarnish cache server"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060050-HHR 1797512393 3556237385\nVarnish cache server"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060031-HHR 1797512393 3187146832\nVarnish cache server"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-QH",
+        "track_code": "RUD",
+        "track_name": "Ruidoso Downs",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/RUI121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/RUI121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/RUI121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.raceruidoso.com/",
+            "final_url": "https://www.raceruidoso.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-QH",
+        "track_code": "DLD",
+        "track_name": "Delta Downs",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/DED121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/DED121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/DED121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/DED121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/DED121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/DED121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/DED121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://deltadowns.boydgaming.com/racing/racing-information",
+            "final_url": "https://deltadowns.boydgaming.com/racing/racing-information",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "http://equibase.com/static/entry/index.html?SAP=TN",
+            "final_url": "http://www.equibase.com/static/entry/index.html?SAP=TN",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-QH",
+        "track_code": "EVD",
+        "track_name": "Evangeline Downs",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/EVD121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/EVD121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/EVD121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://evangelinedowns.boydgaming.com/racing",
+            "final_url": "https://evangelinedowns.boydgaming.com/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-QH",
+        "track_code": "ZIA",
+        "track_name": "Zia Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/ZIA121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/ZIA121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/ZIA121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.ziaparkcasino.com/racing",
+            "final_url": "https://www.pennentertainment.com/zia-park/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-QH",
+        "track_code": "SUN",
+        "track_name": "Sunland Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/SUN121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/SUN121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/SUN121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://sunland-park.com/racing/",
+            "final_url": "https://sunland-park.com/racing/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-H",
+        "track_code": "NTH",
+        "track_name": "Northfield Park",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Nfld (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f8c44303610>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f8c443a1b90>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://mgmnorthfieldpark.mgmresorts.com/en/racing.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='mgmnorthfieldpark.mgmresorts.com', port=443): Read timed out. (read timeout=15)"
+          },
+          {
+            "url": "https://mgmnorthfieldpark.mgmresorts.com/en/racing.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://mgmnorthfieldpark.mgmresorts.com/en/racing.html\", waiting until \"domcontentloaded\"\n"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-H",
+        "track_code": "SCD",
+        "track_name": "Scioto Downs",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=ScD (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f8c443965d0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f8c443a3350>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://www.caesars.com/scioto-downs/racing",
+            "final_url": "https://www.caesars.com/scioto-downs/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": ""
+          },
+          {
+            "url": "https://www.caesars.com/scioto-downs/racing",
+            "final_url": "https://www.caesars.com/scioto-downs/racing",
+            "transport": "browser",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-H",
+        "track_code": "RSC",
+        "track_name": "Rosecroft",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=RcR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f8c443967d0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f8c443a3f50>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://www.rosecroft.com/",
+            "final_url": "https://www.rosecroft.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-H",
+        "track_code": "RUN",
+        "track_name": "Running Aces",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Aces (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f8c401a8590>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f8c401e1690>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://runaces.com/racing/live-racing/",
+            "final_url": "https://runaces.com/racing/live-racing/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-H",
+        "track_code": "PLN",
+        "track_name": "Plainridge Park",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=PRc (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f8c401aff10>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f8c401af650>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://www.plainridgeparkcasino.com/racing",
+            "final_url": "https://www.pennentertainment.com/plainridge-park/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T1-H",
+        "track_code": "CAL",
+        "track_name": "Cal Expo",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=CalX (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f8c401c6090>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f8c33c891d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://calxharness.com/",
+            "final_url": "https://calxharness.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": ""
+          },
+          {
+            "url": "https://calxharness.com/",
+            "final_url": "https://calxharness.com/",
+            "transport": "browser",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      }
+    ],
+    "T2-TB": [
+      {
+        "group": "T2-TB",
+        "track_code": "GP",
+        "track_name": "Gulfstream Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/GP121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/GP121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/GP121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/GP121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/GP121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/GP121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/GP121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/",
+            "final_url": "https://www.gulfstreampark.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T2-TB",
+        "track_code": "SA",
+        "track_name": "Santa Anita",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/SA121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/SA121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/SA121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/SA121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/SA121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/SA121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/SA121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.santaanita.com/",
+            "final_url": "https://www.santaanita.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T2-TB",
+        "track_code": "DMR",
+        "track_name": "Del Mar",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/DMR121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/DMR121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/DMR121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.dmtc.com/",
+            "final_url": "https://www.dmtc.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.dmtc.com/racing/entries",
+            "final_url": "https://www.dmtc.com/racing/entries",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.dmtc.com/racing/raceday-entries",
+            "final_url": "https://www.dmtc.com/racing/entries",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.dmtc.com/racing/entries/2026-11-28",
+            "final_url": "https://www.dmtc.com/racing/entries/2026-11-28",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.dmtc.com/racing/entries/2026-11-27",
+            "final_url": "https://www.dmtc.com/racing/entries/2026-11-27",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T2-TB",
+        "track_code": "OP",
+        "track_name": "Oaklawn",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/OP121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/OP121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/OP121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/OP121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/OP121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/OP121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/OP121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.oaklawn.com/",
+            "final_url": "https://www.oaklawn.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T2-TB",
+        "track_code": "FG",
+        "track_name": "Fair Grounds",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/FG121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/FG121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/FG121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/FG121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/FG121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/FG121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/FG121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.fairgroundsracecourse.com/",
+            "final_url": "https://www.fairgroundsracecourse.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T2-TB",
+        "track_code": "MTH",
+        "track_name": "Monmouth Park",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/MTH121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/MTH121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/MTH121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.monmouthpark.com/",
+            "final_url": "https://www.monmouthpark.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.monmouthpark.com/horse-racing/entries-3/",
+            "final_url": "https://www.monmouthpark.com/horse-racing/entries-3/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      }
+    ],
+    "T2-H": [
+      {
+        "group": "T2-H",
+        "track_code": "MDL",
+        "track_name": "Meadowlands",
+        "status": "ok",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=M (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f9a537bded0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://harness.drf.com/entries/entryDetails/id/M/country/USA/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          }
+        ],
+        "race_section_count": 14
+      },
+      {
+        "group": "T2-H",
+        "track_code": "YON",
+        "track_name": "Yonkers",
+        "status": "ok",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=YR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f9a6013fed0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://harness.drf.com/entries/entryDetails/id/YR/country/USA/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          }
+        ],
+        "race_section_count": 11
+      },
+      {
+        "group": "T2-H",
+        "track_code": "HOO",
+        "track_name": "Hoosier Park",
+        "status": "not_listed",
+        "pages_tried": [
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=HoP (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f9a53be1e50>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+          },
+          {
+            "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://harness.drf.com/entries/tracks/date/12-18-2026",
+            "transport": "drf-harness",
+            "status_code": 200
+          },
+          {
+            "url": "https://racing.ustrotting.com/default.aspx",
+            "transport": "usta-desktop",
+            "status_code": null,
+            "error_kind": "timeout",
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f9a53332a90>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+          },
+          {
+            "url": "https://www.caesars.com/harrahs-hoosier-park/racing",
+            "final_url": "https://www.caesars.com/harrahs-hoosier-park/racing",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": ""
+          },
+          {
+            "url": "https://www.caesars.com/harrahs-hoosier-park/racing",
+            "final_url": "https://www.caesars.com/harrahs-hoosier-park/racing",
+            "transport": "browser",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      }
+    ],
+    "T3": [
+      {
+        "group": "T3",
+        "track_code": "CD",
+        "track_name": "Churchill Downs",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/CD121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/CD121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/CD121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/CD121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/CD121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/CD121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/CD121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.churchilldowns.com/",
+            "final_url": "https://www.churchilldowns.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      },
+      {
+        "group": "T3",
+        "track_code": "KEE",
+        "track_name": "Keeneland",
+        "status": "collection_error",
+        "pages_tried": [
+          {
+            "url": "https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html",
+            "transport": "http",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/KEE121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+          },
+          {
+            "url": "https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html",
+            "transport": "browser",
+            "status_code": null,
+            "error_kind": "dns",
+            "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+          },
+          {
+            "url": "https://www.equibase.com/static/entry/KEE121826USA-EQB.html",
+            "final_url": "https://www.equibase.com/static/entry/KEE121826USA-EQB.html",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+          },
+          {
+            "url": "https://www.keeneland.com/",
+            "final_url": "https://www.keeneland.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          }
+        ],
+        "race_section_count": 0
+      }
+    ]
+  },
+  "source_counts": {
+    "nyra_races": 10,
+    "t1_races": 0,
+    "t2_tb_races": 0,
+    "t2_h_races": 25,
+    "t3_races": 0,
+    "total_races": 35
+  },
+  "attempted_source_counts": {
+    "nyra_races": 10,
+    "t1_races": 0,
+    "t2_tb_races": 0,
+    "t2_h_races": 25,
+    "t3_races": 0,
+    "total_races": 35
+  },
+  "fallback_used": false,
+  "json_discovery_summary": null,
+  "collection_errors": [
+    {
+      "group": "T1-TB",
+      "track_code": "TAM",
+      "track_name": "Tampa Bay Downs",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/TAM121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/TAM121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/TAM121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/TAM121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.tampabaydowns.com/racing/entries/",
+          "final_url": "https://www.tampabaydowns.com/racing/entries/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.tampabaydowns.com/racing/betting/entries/",
+          "final_url": "https://www.tampabaydowns.com/racing/betting/entries/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "CT",
+      "track_name": "Charles Town",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/CT121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/CT121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/CT121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/CT121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/CT121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/CT121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/CT121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.hollywoodcasinocharlestown.com/racing",
+          "final_url": "https://www.pennentertainment.com/hollywood-charles-town/racing",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "MNR",
+      "track_name": "Mountaineer",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/MNR121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/MNR121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/MNR121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/MNR121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.cnty.com/mountaineer/racing/",
+          "final_url": "https://www.cnty.com/mountaineer/racing/",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "CBY",
+      "track_name": "Canterbury Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/CBY121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/CBY121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/CBY121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/CBY121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.canterburypark.com/racing/",
+          "final_url": "https://www.canterburypark.com/racing/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "PID",
+      "track_name": "Presque Isle Downs",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/PID121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/PID121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/PID121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/PID121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/PID121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/PID121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/PID121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.presqueisledowns.com/race-information/",
+          "final_url": "https://www.presqueisledowns.com/race-information/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "PRX",
+      "track_name": "Parx",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/PRX121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/PRX121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/PRX121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/PRX121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.parxracing.com/",
+          "final_url": "https://www.parxracing.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "PEN",
+      "track_name": "Penn National",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/PEN121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/PEN121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/PEN121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/PEN121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.hollywoodpnrc.com/racing",
+          "final_url": "https://www.pennentertainment.com/hollywood-grantville/racing",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "ELP",
+      "track_name": "Ellis Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/ELP121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/ELP121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/ELP121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/ELP121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.ellisparkowensborogaming.com/racing/",
+          "final_url": "https://www.ellisparkowensborogaming.com/racing/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "LS",
+      "track_name": "Lone Star Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/LS121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/LS121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/LS121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/LS121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/LS121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/LS121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/LS121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.lonestarpark.com/entries/",
+          "final_url": "https://www.lonestarpark.com/entries/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-TB",
+      "track_code": "HOU",
+      "track_name": "Sam Houston",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/HOU121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/HOU121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/HOU121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/HOU121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.shrp.com/racing",
+          "final_url": "https://www.shrp.com/racing",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Just a moment...\nEnable JavaScript and cookies to continue"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-QH",
+      "track_code": "LA",
+      "track_name": "Los Alamitos",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/LA121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/LA121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/LA121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/LA121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/LA121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/LA121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/LA121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.losalamitos.com/ECE.aspx?ver=1",
+          "final_url": "https://www.losalamitos.com/ECE.aspx?ver=1",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060020-HHR 1797512393 2926168058\nVarnish cache server"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060035-HHR 1797512393 1846671798\nVarnish cache server"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060050-HHR 1797512393 3556237385\nVarnish cache server"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-12-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-hhr-khhr2060031-HHR 1797512393 3187146832\nVarnish cache server"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-QH",
+      "track_code": "RUD",
+      "track_name": "Ruidoso Downs",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/RUI121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/RUI121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/RUI121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/RUI121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.raceruidoso.com/",
+          "final_url": "https://www.raceruidoso.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-QH",
+      "track_code": "DLD",
+      "track_name": "Delta Downs",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/DED121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/DED121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/DED121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/DED121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/DED121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/DED121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/DED121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://deltadowns.boydgaming.com/racing/racing-information",
+          "final_url": "https://deltadowns.boydgaming.com/racing/racing-information",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "http://equibase.com/static/entry/index.html?SAP=TN",
+          "final_url": "http://www.equibase.com/static/entry/index.html?SAP=TN",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-QH",
+      "track_code": "EVD",
+      "track_name": "Evangeline Downs",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/EVD121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/EVD121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/EVD121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/EVD121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://evangelinedowns.boydgaming.com/racing",
+          "final_url": "https://evangelinedowns.boydgaming.com/racing",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-QH",
+      "track_code": "ZIA",
+      "track_name": "Zia Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/ZIA121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/ZIA121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/ZIA121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/ZIA121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.ziaparkcasino.com/racing",
+          "final_url": "https://www.pennentertainment.com/zia-park/racing",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T1-QH",
+      "track_code": "SUN",
+      "track_name": "Sunland Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/SUN121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/SUN121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/SUN121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/SUN121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://sunland-park.com/racing/",
+          "final_url": "https://sunland-park.com/racing/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T2-TB",
+      "track_code": "GP",
+      "track_name": "Gulfstream Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/GP121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/GP121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/GP121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/GP121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/GP121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/GP121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/GP121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/",
+          "final_url": "https://www.gulfstreampark.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-17/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T2-TB",
+      "track_code": "SA",
+      "track_name": "Santa Anita",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/SA121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/SA121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/SA121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/SA121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/SA121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/SA121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/SA121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.santaanita.com/",
+          "final_url": "https://www.santaanita.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T2-TB",
+      "track_code": "DMR",
+      "track_name": "Del Mar",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/DMR121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/DMR121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/DMR121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/DMR121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.dmtc.com/",
+          "final_url": "https://www.dmtc.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.dmtc.com/racing/entries",
+          "final_url": "https://www.dmtc.com/racing/entries",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.dmtc.com/racing/raceday-entries",
+          "final_url": "https://www.dmtc.com/racing/entries",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.dmtc.com/racing/entries/2026-11-28",
+          "final_url": "https://www.dmtc.com/racing/entries/2026-11-28",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.dmtc.com/racing/entries/2026-11-27",
+          "final_url": "https://www.dmtc.com/racing/entries/2026-11-27",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T2-TB",
+      "track_code": "OP",
+      "track_name": "Oaklawn",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/OP121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/OP121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/OP121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/OP121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/OP121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/OP121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/OP121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.oaklawn.com/",
+          "final_url": "https://www.oaklawn.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T2-TB",
+      "track_code": "FG",
+      "track_name": "Fair Grounds",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/FG121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/FG121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/FG121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/FG121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/FG121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/FG121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/FG121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.fairgroundsracecourse.com/",
+          "final_url": "https://www.fairgroundsracecourse.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T2-TB",
+      "track_code": "MTH",
+      "track_name": "Monmouth Park",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/MTH121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/MTH121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/MTH121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/MTH121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.monmouthpark.com/",
+          "final_url": "https://www.monmouthpark.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.monmouthpark.com/horse-racing/entries-3/",
+          "final_url": "https://www.monmouthpark.com/horse-racing/entries-3/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T3",
+      "track_code": "CD",
+      "track_name": "Churchill Downs",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/CD121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/CD121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/CD121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/CD121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/CD121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/CD121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/CD121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.churchilldowns.com/",
+          "final_url": "https://www.churchilldowns.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    },
+    {
+      "group": "T3",
+      "track_code": "KEE",
+      "track_name": "Keeneland",
+      "status": "collection_error",
+      "pages_tried": [
+        {
+          "url": "https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html",
+          "transport": "http",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "HTTPSConnectionPool(host='tvg.equibase.com', port=443): Max retries exceeded with url: /static/entry/KEE121826USA-EQB.html (Caused by NameResolutionError(\"HTTPSConnection(host='tvg.equibase.com', port=443): Failed to resolve 'tvg.equibase.com' ([Errno -2] Name or service not known)\"))"
+        },
+        {
+          "url": "https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html",
+          "transport": "browser",
+          "status_code": null,
+          "error_kind": "dns",
+          "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html\nCall log:\n  - navigating to \"https://tvg.equibase.com/static/entry/KEE121826USA-EQB.html\", waiting until \"domcontentloaded\"\n"
+        },
+        {
+          "url": "https://www.equibase.com/static/entry/KEE121826USA-EQB.html",
+          "final_url": "https://www.equibase.com/static/entry/KEE121826USA-EQB.html",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "Pardon Our Interruption\nPardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou've disabled JavaScript in your web browser.\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running.\nTo regain access, please make sure that cookies and JavaScript ar"
+        },
+        {
+          "url": "https://www.keeneland.com/",
+          "final_url": "https://www.keeneland.com/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        }
+      ],
+      "race_section_count": 0
+    }
+  ]
+}
