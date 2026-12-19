@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
-  "generated_at_utc": "2026-12-18T12:41:06.718107+00:00",
-  "elapsed_seconds": 152.8,
+  "generated_at_utc": "2026-12-19T11:59:04.180224+00:00",
+  "elapsed_seconds": 133.7,
   "pipeline_runs": {
     "t1_all": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-12-19 --days 1",
@@ -13,7 +13,7 @@
     "nyra": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/fetch_nyra_entries.py --date 2026-12-19 --tracks BEL AQU SAR",
       "returncode": 0,
-      "stdout_tail": "============================================================\nFetching NYRA Entries for 2026-12-19\nTracks: ['BEL', 'AQU', 'SAR']\n============================================================\n  [BEL] Fetching: https://www.nyra.com/belmont/racing/entries/?day=2026-12-19&limit=entries\n  [BEL] Got 9 race blocks\n  [AQU] Fetching: https://www.nyra.com/aqueduct/racing/entries/?day=2026-12-19&limit=entries\n  [AQU] Got 0 race blocks\n  [SAR] Fetching: https://www.nyra.com/saratoga/racing/entries/?day=2026-12-19&limit=entries\n  [SAR] Got 0 race blocks\n  Saved -> /home/runner/work/horse-racing-predictions/horse-racing-predictions/data/raw/nyra_entries_2026-12-19.json\n\nDone \u2014 9 race blocks, 108 runners fetched",
+      "stdout_tail": "============================================================\nFetching NYRA Entries for 2026-12-19\nTracks: ['BEL', 'AQU', 'SAR']\n============================================================\n  [BEL] Fetching: https://www.nyra.com/belmont/racing/entries/?day=2026-12-19&limit=entries\n  [BEL] Got 10 race blocks\n  [AQU] Fetching: https://www.nyra.com/aqueduct/racing/entries/?day=2026-12-19&limit=entries\n  [AQU] Got 0 race blocks\n  [SAR] Fetching: https://www.nyra.com/saratoga/racing/entries/?day=2026-12-19&limit=entries\n  [SAR] Got 0 race blocks\n  Saved -> /home/runner/work/horse-racing-predictions/horse-racing-predictions/data/raw/nyra_entries_2026-12-19.json\n\nDone \u2014 10 race blocks, 124 runners fetched",
       "stderr_tail": "",
       "timed_out": false
     }
@@ -479,17 +479,49 @@
           },
           {
             "url": "https://www.losalamitos.com/ECE.aspx?ver=1",
+            "final_url": "https://www.losalamitos.com/ECE.aspx?ver=1",
             "transport": "http",
-            "status_code": null,
-            "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='www.losalamitos.com', port=443): Max retries exceeded with url: /ECE.aspx?ver=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.losalamitos.com', port=443) at 0x7f1d9e421390>, 'Connection to www.losalamitos.com timed out. (connect timeout=8)'))"
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
           },
           {
-            "url": "https://www.losalamitos.com/ECE.aspx?ver=1",
-            "transport": "browser",
-            "status_code": null,
-            "error_kind": "timeout",
-            "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://www.losalamitos.com/ECE.aspx?ver=1\", waiting until \"domcontentloaded\"\n"
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-19-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-19-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120057-DFW 1797681414 1979982035\nVarnish cache server"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120025-DFW 1797681414 1691440221\nVarnish cache server"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120106-DFW 1797681414 2659602750\nVarnish cache server"
+          },
+          {
+            "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+            "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+            "transport": "http",
+            "status_code": 403,
+            "error_kind": "blocked",
+            "error": null,
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120020-DFW 1797681414 3096260154\nVarnish cache server"
           }
         ],
         "race_section_count": 0
@@ -947,8 +979,38 @@
             "card_status": "unsupported_source"
           },
           {
-            "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-18/",
-            "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-18/",
+            "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-19/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-19/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-19/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-19/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-19/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-19/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-19/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-19/",
             "transport": "http",
             "status_code": 200,
             "error_kind": null,
@@ -1406,20 +1468,20 @@
     ]
   },
   "source_counts": {
-    "nyra_races": 9,
+    "nyra_races": 10,
     "t1_races": 16,
     "t2_tb_races": 0,
     "t2_h_races": 23,
     "t3_races": 0,
-    "total_races": 48
+    "total_races": 49
   },
   "attempted_source_counts": {
-    "nyra_races": 9,
+    "nyra_races": 10,
     "t1_races": 16,
     "t2_tb_races": 0,
     "t2_h_races": 23,
     "t3_races": 0,
-    "total_races": 48
+    "total_races": 49
   },
   "fallback_used": false,
   "json_discovery_summary": null,
@@ -1883,17 +1945,49 @@
         },
         {
           "url": "https://www.losalamitos.com/ECE.aspx?ver=1",
+          "final_url": "https://www.losalamitos.com/ECE.aspx?ver=1",
           "transport": "http",
-          "status_code": null,
-          "error_kind": "timeout",
-          "error": "HTTPSConnectionPool(host='www.losalamitos.com', port=443): Max retries exceeded with url: /ECE.aspx?ver=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.losalamitos.com', port=443) at 0x7f1d9e421390>, 'Connection to www.losalamitos.com timed out. (connect timeout=8)'))"
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
         },
         {
-          "url": "https://www.losalamitos.com/ECE.aspx?ver=1",
-          "transport": "browser",
-          "status_code": null,
-          "error_kind": "timeout",
-          "error": "Page.goto: Timeout 18000ms exceeded.\nCall log:\n  - navigating to \"https://www.losalamitos.com/ECE.aspx?ver=1\", waiting until \"domcontentloaded\"\n"
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-19-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-19-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120057-DFW 1797681414 1979982035\nVarnish cache server"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/11-29-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120025-DFW 1797681414 1691440221\nVarnish cache server"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120106-DFW 1797681414 2659602750\nVarnish cache server"
+        },
+        {
+          "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+          "final_url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
+          "transport": "http",
+          "status_code": 403,
+          "error_kind": "blocked",
+          "error": null,
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-dfw-kdal2120020-DFW 1797681414 3096260154\nVarnish cache server"
         }
       ],
       "race_section_count": 0
@@ -2157,8 +2251,38 @@
           "card_status": "unsupported_source"
         },
         {
-          "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-18/",
-          "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-18/",
+          "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-19/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-19/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-19/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-19/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-19/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-19/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-19/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-19/",
           "transport": "http",
           "status_code": 200,
           "error_kind": null,
