@@ -3,7 +3,7 @@ from datetime import datetime
 import re
 
 from bs4 import BeautifulSoup
-from bs4.element import NavigableString, TemplateString
+from bs4.element import Comment
 import requests
 
 from us_track_collector import contains_date, error_kind
@@ -18,7 +18,14 @@ US_CODES.update({code: code for code in ("AQU", "BEL", "MVR", "SAR", "TUP")})
 
 def _text(node, selector):
     match = node.select_one(selector)
-    return match.get_text(" ", strip=True, types=(NavigableString, TemplateString)) if match else ""
+    if not match:
+        return ""
+    # Runner rows are stored inside HTML templates. Their text node type
+    # varies across Beautiful Soup versions.
+    return " ".join(
+        part.strip() for part in match.find_all(string=True)
+        if part.strip() and not isinstance(part, Comment)
+    )
 
 
 def _parse_card(html, date_str, url):
@@ -58,6 +65,10 @@ def _parse_card(html, date_str, url):
                     continue
                 distance = f"{int(whole) + numerator / denominator:g}f"
 
+            # The public page embeds race tables in inert HTML templates.
+            # Expose them to CSS selectors, including versions that skip templates.
+            for template in block.find_all("template"):
+                template.unwrap()
             runners = []
             for row in block.select("table.entries tbody tr:not(.scr)"):
                 horse = _text(row, ".h-name")
