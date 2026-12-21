@@ -72,10 +72,6 @@ jobs:
           echo "Building US racecards and source report for ${{ steps.dates.outputs.today }}"
           python scripts/fetch_us_all_sources.py --date ${{ steps.dates.outputs.today }} --force
 
-      - name: Verify independent harness fallback on GitHub
-        if: github.event_name == 'pull_request'
-        run: python scripts/check_us_harness_fallback.py --date ${{ steps.dates.outputs.today }}
-
       - name: Build US all-sources racecards — tomorrow
         id: tomorrow
         run: |
@@ -90,6 +86,19 @@ jobs:
           else
             echo "available=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Verify independent harness fallback on GitHub
+        if: github.event_name == 'pull_request'
+        env:
+          TODAY: ${{ steps.dates.outputs.today }}
+          TOMORROW: ${{ steps.dates.outputs.tomorrow }}
+          TOMORROW_AVAILABLE: ${{ steps.tomorrow.outputs.available }}
+        run: |
+          args=(--date "$TODAY")
+          if [ "$TOMORROW_AVAILABLE" = true ]; then
+            args+=(--alternate-date "$TOMORROW")
+          fi
+          python scripts/check_us_harness_fallback.py "${args[@]}"
 
       - name: Validate US ingestion guardrails
         run: |
@@ -155,6 +164,7 @@ jobs:
             data/raw/us_source_report_${{ steps.dates.outputs.today }}.json
             data/raw/us_source_report_${{ steps.dates.outputs.tomorrow }}.json
             data/raw/us_harness_fallback_check_${{ steps.dates.outputs.today }}.json
+            data/raw/us_harness_fallback_check_${{ steps.dates.outputs.tomorrow }}.json
             data/raw/us_t1_*/**/*report*.json
             data/processed/us_ingestion_validation_${{ steps.dates.outputs.today }}.json
             data/processed/us_ingestion_validation_${{ steps.dates.outputs.today }}.md

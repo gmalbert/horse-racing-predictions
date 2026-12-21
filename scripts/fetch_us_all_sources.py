@@ -42,6 +42,7 @@ import requests
 
 from us_track_sources import EXTRA_TRACKS
 from us_track_collector import pull_tracks
+from us_track_turf_archive import fetch_turf_archive
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -543,12 +544,20 @@ def main() -> None:
     merged_races.extend(t2_tb_races)
     merged_races.extend(t2_h_races)
     merged_races.extend(t3_races)
+    turf_archive_report = None
+    turf_archive_races = []
+    if not any(r.get("type") != "Harness" for r in merged_races):
+        turf_archive_report, turf_archive_races = fetch_turf_archive(date_str)
+        merged_races.extend(turf_archive_races)
+        print(f"  Turf Archive: {turf_archive_report['status']}, {len(turf_archive_races)} races")
+
     source_counts = {
         "nyra_races": len(nyra_races),
         "t1_races": len(t1_races),
         "t2_tb_races": len(t2_tb_races),
         "t2_h_races": len(t2_h_races),
         "t3_races": len(t3_races),
+        "turf_archive_races": len(turf_archive_races),
         "total_races": len(merged_races),
     }
 
@@ -587,6 +596,7 @@ def main() -> None:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "elapsed_seconds": round(time.monotonic() - t_start, 1),
         "pipeline_runs": {"t1_all": t1_pipeline_result, "nyra": nyra_result},
+        "turf_archive": turf_archive_report,
         "groups": {"T1": t1_rows, "T2-TB": t2_tb_report, "T2-H": t2_h_report, "T3": t3_report},
         "source_counts": source_counts,
         "attempted_source_counts": attempted_source_counts,
