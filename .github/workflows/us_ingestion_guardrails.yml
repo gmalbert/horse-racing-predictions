@@ -10,6 +10,8 @@ on:
       - 'scripts/fetch_us_all_sources.py'
       - 'scripts/check_us_harness_fallback.py'
       - 'scripts/validate_us_ingestion.py'
+      - 'tests/test_us_ingestion_preview.py'
+      - 'tests/test_turf_archive_fallback.py'
       - '.github/workflows/us_ingestion_guardrails.yml'
   schedule:
     # Daily at 06:15 UTC
@@ -25,6 +27,9 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    env:
+      # Enable only after confirming rights to use and publish this provider's data.
+      US_TURF_ARCHIVE_ALLOWED: ${{ vars.US_TURF_ARCHIVE_ALLOWED }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,6 +46,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Test US ingestion preview isolation
+        run: python -m pytest tests/test_us_ingestion_preview.py tests/test_turf_archive_fallback.py -q
 
       - name: Install Chromium for source collectors
         run: |
@@ -72,35 +80,8 @@ jobs:
           echo "Building US racecards and source report for ${{ steps.dates.outputs.today }}"
           python scripts/fetch_us_all_sources.py --date ${{ steps.dates.outputs.today }} --force
 
-      - name: Build US all-sources racecards — tomorrow
-        id: tomorrow
-        run: |
-          echo "Building US racecards and source report for ${{ steps.dates.outputs.tomorrow }}"
-          status=0
-          python scripts/fetch_us_all_sources.py --date ${{ steps.dates.outputs.tomorrow }} --force || status=$?
-          if [ "$status" -eq 2 ]; then
-            echo "::warning::No fresh US racecards available for ${{ steps.dates.outputs.tomorrow }}; deferring tomorrow's publication. See source report artifact."
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          elif [ "$status" -ne 0 ]; then
-            exit "$status"
-          else
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Verify independent harness fallback on GitHub
-        if: github.event_name == 'pull_request'
-        env:
-          TODAY: ${{ steps.dates.outputs.today }}
-          TOMORROW: ${{ steps.dates.outputs.tomorrow }}
-          TOMORROW_AVAILABLE: ${{ steps.tomorrow.outputs.available }}
-        run: |
-          args=(--date "$TODAY")
-          if [ "$TOMORROW_AVAILABLE" = true ]; then
-            args+=(--alternate-date "$TOMORROW")
-          fi
-          python scripts/check_us_harness_fallback.py "${args[@]}"
-
       - name: Validate US ingestion guardrails
+        id: today_validation
         run: |
           status=0
           python scripts/validate_us_ingestion.py \
@@ -116,6 +97,35 @@ jobs:
             echo "::warning::Publishing a partial US card for ${{ steps.dates.outputs.today }}. See validation report for coverage gaps."
           elif [ "$status" -ne 0 ]; then
             exit "$status"
+          fi
+
+      - name: Audit US odds coverage
+        id: today_audit
+        if: ${{ !cancelled() && steps.today.outcome == 'success' }}
+        run: |
+          python scripts/audit_us_odds_coverage.py --date ${{ steps.dates.outputs.today }}
+
+      - name: Generate US predictions — today
+        id: today_predictions
+        run: |
+          python scripts/predict_us_races.py --date ${{ steps.dates.outputs.today }}
+
+      - name: Build US all-sources racecards — tomorrow
+        id: tomorrow
+        run: |
+          echo "Building US racecards and source report for ${{ steps.dates.outputs.tomorrow }}"
+          status=0
+          python scripts/fetch_us_all_sources.py --date ${{ steps.dates.outputs.tomorrow }} --force || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "::warning::No fresh US racecards available for ${{ steps.dates.outputs.tomorrow }}; deferring tomorrow's publication. See source report artifact."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          elif [ "$status" -eq 4 ]; then
+            echo "::warning::US providers unavailable for ${{ steps.dates.outputs.tomorrow }}; tomorrow's coverage is unknown. Deferring publication; see source report artifact."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Validate tomorrow's US ingestion
@@ -139,19 +149,24 @@ jobs:
           fi
           echo "publishable=true" >> "$GITHUB_OUTPUT"
 
-      - name: Audit US odds coverage
-        if: always() && steps.today.outcome == 'success'
-        run: |
-          python scripts/audit_us_odds_coverage.py --date ${{ steps.dates.outputs.today }}
-
-      - name: Generate US predictions — today
-        run: |
-          python scripts/predict_us_races.py --date ${{ steps.dates.outputs.today }}
-
       - name: Generate US predictions — tomorrow
+        id: tomorrow_predictions
         if: steps.tomorrow_validation.outputs.publishable == 'true'
         run: |
           python scripts/predict_us_races.py --date ${{ steps.dates.outputs.tomorrow }}
+
+      - name: Verify independent harness fallback on GitHub
+        if: github.event_name == 'pull_request'
+        env:
+          TODAY: ${{ steps.dates.outputs.today }}
+          TOMORROW: ${{ steps.dates.outputs.tomorrow }}
+          TOMORROW_AVAILABLE: ${{ steps.tomorrow.outputs.available }}
+        run: |
+          args=(--date "$TODAY")
+          if [ "$TOMORROW_AVAILABLE" = true ]; then
+            args+=(--alternate-date "$TOMORROW")
+          fi
+          python scripts/check_us_harness_fallback.py "${args[@]}"
 
       - name: Upload validation artifacts
         if: always() && steps.dates.outputs.today != ''
@@ -177,7 +192,9 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit US ingestion reports + predictions
-        if: github.event_name != 'pull_request'
+        # A future-date or artifact failure must not discard today's independently
+        # validated outputs. Never publish on PRs, cancellation or failed today steps.
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.today.outcome == 'success' && steps.today_validation.outcome == 'success' && steps.today_audit.outcome == 'success' && steps.today_predictions.outcome == 'success' }}
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
@@ -192,7 +209,7 @@ jobs:
           git add data/processed/us_odds_coverage_audit_${{ steps.dates.outputs.today }}.json
           git add data/processed/us_odds_coverage_audit_${{ steps.dates.outputs.today }}.md
           git add data/processed/us_predictions_${{ steps.dates.outputs.today }}.csv
-          if [ "${{ steps.tomorrow_validation.outputs.publishable }}" = "true" ]; then
+          if [ "${{ steps.tomorrow_validation.outputs.publishable }}" = "true" ] && [ "${{ steps.tomorrow_predictions.outcome }}" = "success" ]; then
             git add -f data/raw/us_racecards_${{ steps.dates.outputs.tomorrow }}.json
             git add -f data/raw/us_source_report_${{ steps.dates.outputs.tomorrow }}.json
             git add data/processed/us_ingestion_validation_${{ steps.dates.outputs.tomorrow }}.json

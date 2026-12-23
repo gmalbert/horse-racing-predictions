@@ -13,7 +13,9 @@ from us_track_sources import ALL_TRACKS
 US_CODES = {
     cfg["equibase"]: code for code, cfg in ALL_TRACKS.items() if cfg.get("equibase")
 }
-US_CODES.update({code: code for code in ("AQU", "BEL", "MVR", "SAR", "TUP")})
+# Dated card codes verified on the provider's US entries pages. Unknown
+# tracks are never inferred from similar names (Canada shares the feed).
+US_CODES.update({code: code for code in ("AQU", "BEL", "MVR", "SAR", "TUP", "TP")})
 
 
 def _text(node, selector):
@@ -28,7 +30,10 @@ def _text(node, selector):
     )
 
 
-def _parse_card(html, date_str, url):
+def _parse_card(html, date_str, url, diagnostics=None):
+    diagnostics = {} if diagnostics is None else diagnostics
+    diagnostics.update({"skipped_unknown_tracks": [], "skipped_unclassified_distance": [],
+                        "skipped_incomplete_races": [], "skipped_status": []})
     soup = BeautifulSoup(html, "html.parser")
     if not contains_date(_text(soup, "main .page-head .res-date"), date_str):
         return []
@@ -39,6 +44,7 @@ def _parse_card(html, date_str, url):
         track = US_CODES.get(provider_code)
         title = card.select_one(".trk-title")
         if not track or not title:
+            diagnostics["skipped_unknown_tracks"].append(provider_code)
             continue
         course = ALL_TRACKS.get(track, {}).get("name") or title.get_text(" ", strip=True).removesuffix(
             f" ({provider_code})"
@@ -47,7 +53,13 @@ def _parse_card(html, date_str, url):
         for block in card.select("details.rc-acc"):
             number = re.fullmatch(r"R([1-9]\d*)", _text(block, ".rc-num"))
             post = re.fullmatch(r"(\d{1,2}:\d{2})([ap])", _text(block, ".rc-time"))
-            if not number or not post or _text(block, ".rc-pill").lower() in {"canceled", "cancelled"}:
+            if not number or not post:
+                diagnostics["skipped_incomplete_races"].append(f"{track}:{_text(block, '.rc-num')}")
+                continue
+            race_id = f"{track}:{number[1]}"
+            status = _text(block, ".rc-pill").lower()
+            if status in {"canceled", "cancelled", "off", "final", "result", "resulted", "abandoned"}:
+                diagnostics["skipped_status"].append(race_id)
                 continue
             description = block.select_one(".rc-desc")
             surface = description.select_one("abbr.sf") if description else None
@@ -57,6 +69,9 @@ def _parse_card(html, date_str, url):
             if mile_yards:
                 distance = f"{8 * int(mile_yards[1])}f {mile_yards[2]}y"
             elif not re.fullmatch(r"\d+(?: \d+/\d+)?[mf]", distance):
+                # Standalone yard distances can be Quarter Horse or mixed-breed.
+                # This source has no explicit breed field, so do not mislabel them.
+                diagnostics["skipped_unclassified_distance"].append(race_id)
                 continue
             if re.fullmatch(r"\d+ \d+/\d+f", distance):
                 whole, fraction = distance[:-1].split()
@@ -76,14 +91,17 @@ def _parse_card(html, date_str, url):
                 if not horse or not re.fullmatch(r"\d+[A-Z]?", program):
                     continue
                 odds = _text(row, ".col-ml")
+                weight = re.search(r"(?<!\d)(\d{2,3})\s*lb\b", _text(row, ".h-kit"), re.I)
                 runners.append({
                     "horse": horse,
                     "number": program,
                     "jockey": _text(row, ".jt-j .p-full"),
                     "trainer": _text(row, ".jt-t .p-full"),
-                    "ml_odds": odds if re.fullmatch(r"\d+/[1-9]\d*", odds) else "",
+                    "ml_odds": odds if re.fullmatch(r"[1-9]\d*/[1-9]\d*", odds) else "",
+                    "weight": weight[1] if weight else "",
                 })
-            if not runners:
+            if not runners or len({r["number"] for r in runners}) != len(runners):
+                diagnostics["skipped_incomplete_races"].append(race_id)
                 continue
             race_number = int(number[1])
             race_name = f"Race {race_number}"
@@ -112,7 +130,8 @@ def fetch_turf_archive(date_str):
         report["error_kind"] = error_kind(str(exc), report.get("status_code"))
         return report, []
 
-    races = _parse_card(response.content, date_str, url)
+    races = _parse_card(response.content, date_str, url, report)
+    report["race_count"] = len(races)
     if races:
         report["status"] = "ok"
     else:

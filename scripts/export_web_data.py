@@ -363,13 +363,17 @@ def read_partial_us_card(date_str: str) -> dict | None:
     report = json.loads(path.read_text(encoding="utf-8"))
     if report.get("status") != "PARTIAL":
         return None
-    return {
+    notice = {
         "date": date_str,
         "harness_unverified": any(
             check["name"] == "harness_source_coverage" and not check["ok"]
             for check in report["checks"]
         ),
     }
+    if any(check["name"] == "thoroughbred_source_coverage" and not check["ok"]
+           for check in report["checks"]):
+        notice["thoroughbred_unverified"] = True
+    return notice
 
 
 def export_predictions(history_days: int, today: pd.Timestamp):

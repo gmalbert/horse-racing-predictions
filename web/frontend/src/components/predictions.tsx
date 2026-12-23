@@ -219,9 +219,9 @@ export function ValueBetCalculator({ race }: { race: RaceDetail }) {
 }
 
 export function PartialUsCardNotice({ cards }: { cards?: PartialUsCard[] }) {
-  return cards?.map(({ date, harness_unverified }) => (
+  return cards?.map(({ date, harness_unverified, thoroughbred_unverified }) => (
     <Alert kind="warning" key={date}>
-      <strong>Partial US card · {date}{harness_unverified ? " · Harness coverage unverified" : ""}</strong>
+      <strong>Partial US card · {date}{harness_unverified ? " · Harness coverage unverified" : ""}{thoroughbred_unverified ? " · Thoroughbred coverage unverified" : ""}</strong>
       <div>Predictions and rankings cover the races collected so far.</div>
     </Alert>
   ));

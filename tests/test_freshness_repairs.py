@@ -120,8 +120,11 @@ def test_publication_does_not_push_development_work(tmp_path):
 
 
 @pytest.mark.parametrize('conflict', [False, True])
-@pytest.mark.parametrize('tomorrow_publishable,workflow_kind', [(False, 'us'), (True, 'us'), (False, 'export')])
-def test_workflow_publication_with_dirty_collectors_and_remote_update(tmp_path, conflict, tomorrow_publishable, workflow_kind):
+@pytest.mark.parametrize('tomorrow_publishable,tomorrow_prediction_outcome,workflow_kind', [
+    (False, 'skipped', 'us'), (True, 'success', 'us'),
+    (True, 'failure', 'us'), (False, 'skipped', 'export'),
+])
+def test_workflow_publication_with_dirty_collectors_and_remote_update(tmp_path, conflict, tomorrow_publishable, tomorrow_prediction_outcome, workflow_kind):
     """Run the actual publication shell against a remote that advanced during collection."""
     bash = (str(Path(os.environ.get('PROGRAMFILES', 'C:/Program Files')) / 'Git/bin/bash.exe')
             if sys.platform == 'win32' else shutil.which('bash'))
@@ -142,13 +145,14 @@ def test_workflow_publication_with_dirty_collectors_and_remote_update(tmp_path, 
                                  .split('        run: |\n', 1)[1])
         for expression, value in [('steps.dates.outputs.today', '2026-10-23'),
                                   ('steps.tomorrow_validation.outputs.publishable', 'true' if tomorrow_publishable else ''),
+                                  ('steps.tomorrow_predictions.outcome', tomorrow_prediction_outcome),
                                   ('steps.dates.outputs.tomorrow', '2026-10-24'), ('github.ref_name', 'main')]:
             script = script.replace('${{ ' + expression + ' }}', value)
         # The staging allowlist is also the expected published file set.
         outputs = [line.split()[-1] for line in script.splitlines() if line.strip().startswith('git add ')]
         assert 'data/processed/us_ingestion_validation_2026-10-24.json' in outputs
         assert 'data/processed/us_ingestion_validation_2026-10-24.md' in outputs
-    published = [name for name in outputs if tomorrow_publishable or '2026-10-24' not in name]
+    published = [name for name in outputs if (tomorrow_publishable and tomorrow_prediction_outcome == 'success') or '2026-10-24' not in name]
     remote, source, other = (tmp_path / name for name in ['remote.git', 'source', 'other'])
     git('init', '--bare', str(remote), cwd=tmp_path)
     git('init', '-b', 'main', str(source), cwd=tmp_path)
@@ -214,6 +218,7 @@ def test_slow_sources_do_not_skip_other_tracks_and_errors_stay_failures(
     monkeypatch.setattr(sources, '_collect_existing_t1', lambda day: ([], [{'track': 'T', 'runners': []}]))
     monkeypatch.setattr(sources, '_collect_t1_canonical_runner_races', lambda day: [])
     monkeypatch.setattr(sources, '_ingest_nyra', lambda day: [])
+    monkeypatch.setenv('US_TURF_ARCHIVE_ALLOWED', 'true')
     fallback = [{'track': 'PRX', 'date': '2026-10-21', 'runners': [{'horse': 'Runner'}]}] if fallback_runners else []
     monkeypatch.setattr(sources, 'fetch_turf_archive', lambda day: (
         {'status': 'ok' if fallback else 'collection_error'}, fallback,
@@ -283,7 +288,7 @@ def test_drift_baseline_counts_real_past_races_only(tmp_path, monkeypatch):
 WORKFLOW = Path(__file__).resolve().parents[1] / '.github/workflows/us_ingestion_guardrails.yml'
 
 
-@pytest.mark.parametrize('collector_status', [0, 1, 2, 124])
+@pytest.mark.parametrize('collector_status', [0, 1, 2, 4, 124])
 def test_tomorrow_fetch_defers_only_no_fresh_cards(tmp_path, collector_status):
     bash = (str(Path(os.environ.get('PROGRAMFILES', 'C:/Program Files')) / 'Git/bin/bash.exe')
             if sys.platform == 'win32' else shutil.which('bash'))
@@ -300,11 +305,12 @@ def test_tomorrow_fetch_defers_only_no_fresh_cards(tmp_path, collector_status):
                             env=dict(os.environ, GITHUB_OUTPUT='outputs.txt'),
                             text=True, capture_output=True)
     output = tmp_path / 'outputs.txt'
-    if collector_status in (0, 2):
+    if collector_status in (0, 2, 4):
         assert result.returncode == 0, result.stdout + result.stderr
         expected = 'true' if collector_status == 0 else 'false'
         assert output.read_text().strip() == f'available={expected}'
-        assert ('::warning::' in result.stdout) == (collector_status == 2)
+        assert ('::warning::' in result.stdout) == (collector_status in (2, 4))
+        assert ('coverage is unknown' in result.stdout) == (collector_status == 4)
     else:
         assert result.returncode == collector_status
         assert not output.exists()
@@ -385,6 +391,14 @@ def test_export_keeps_partial_coverage_with_us_predictions_and_rankings(tmp_path
     assert payload['summary']['races'] == 1
     expected = [{'date': day, 'harness_unverified': True}]
     assert payload['partial_cards'] == expected
+    assert exporter.export_us_top_races(us_dates, today)['partial_cards'] == expected
+
+    report.write_text(json.dumps({'status': 'PARTIAL', 'checks': [
+        {'name': 'thoroughbred_source_coverage', 'ok': False},
+    ]}))
+    exporter.export_predictions(14, today)
+    expected = [{'date': day, 'harness_unverified': False, 'thoroughbred_unverified': True}]
+    assert json.loads(payload_path.read_text())['partial_cards'] == expected
     assert exporter.export_us_top_races(us_dates, today)['partial_cards'] == expected
 
     report.write_text(json.dumps({'status': 'PASS'}))

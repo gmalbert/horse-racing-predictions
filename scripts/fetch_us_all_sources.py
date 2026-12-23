@@ -13,9 +13,11 @@ Outputs:
 - data/raw/us_json_discovery_YYYY-MM-DD.json  (only with --discover)
 
 Exit code 2 means no fresh runner-bearing races were collected and no source
-collection errors were reported. Exit code 1 indicates a collection failure.
-Callers may defer an optional unlisted future date, but must not publish its
-empty or fallback cards.
+collection errors were reported. Exit code 4 means the collection completed
+with a diagnostic report, but known track-provider errors left no fresh cards.
+Exit code 1 indicates other collection failures. A required date must fail
+on any nonzero status. Callers may defer an optional future date on 2 or 4,
+but must not publish empty or fallback cards, or label an outage as no racing.
 
 Usage:
     python scripts/fetch_us_all_sources.py --date 2026-05-10
@@ -544,11 +546,28 @@ def main() -> None:
     merged_races.extend(t2_tb_races)
     merged_races.extend(t2_h_races)
     merged_races.extend(t3_races)
-    turf_archive_report = None
     turf_archive_races = []
-    if not any(r.get("type") != "Harness" for r in merged_races):
-        turf_archive_report, turf_archive_races = fetch_turf_archive(date_str)
-        merged_races.extend(turf_archive_races)
+    turf_archive_report = {"status": "not_needed"}
+    flat_source_errors = any(
+        row.get("status") == "collection_error" and row.get("group") in ("T1-TB", "T2-TB", "T3")
+        for row in t1_rows + t2_tb_report + t3_report
+    )
+    if flat_source_errors or not any(r.get("type") == "Thoroughbred" for r in merged_races):
+        if os.getenv("US_TURF_ARCHIVE_ALLOWED", "").strip().lower() == "true":
+            turf_archive_report, candidates = fetch_turf_archive(date_str)
+            # Retain the preferred source for every track that supplied runners.
+            # Add only whole missing track cards, not mixed snapshots of one card.
+            primary_tracks = {r.get("track") for r in merged_races}
+            turf_archive_races = [r for r in candidates
+                                  if r.get("track") and r["track"] not in primary_tracks
+                                  and r.get("date") == date_str and r.get("runners")]
+            turf_archive_report["added_races"] = len(turf_archive_races)
+            turf_archive_report["primary_tracks_retained"] = sorted(
+                {r["track"] for r in candidates if r.get("track") in primary_tracks}
+            )
+            merged_races.extend(turf_archive_races)
+        else:
+            turf_archive_report = {"status": "permission_not_configured"}
         print(f"  Turf Archive: {turf_archive_report['status']}, {len(turf_archive_races)} races")
 
     source_counts = {
@@ -591,6 +610,29 @@ def main() -> None:
 
     out_racecards.write_text(json.dumps(racecards_payload, indent=2), encoding="utf-8")
 
+    collection_errors = [row for row in t1_rows + t2_tb_report + t2_h_report + t3_report
+                         if row.get('status') == 'collection_error']
+    pipeline_results = (t1_pipeline_result, nyra_result)
+    pipeline_codes = [result.get('returncode', 0) for result in pipeline_results]
+    documented_provider_outcome = all(
+        code in (0, 2) or (code == 1 and not result.get('stderr_tail', '').strip())
+        for code, result in zip(pipeline_codes, pipeline_results)
+    )
+    outcome_code = 0
+    collection_status = "fresh"
+    if attempted_source_counts['total_races'] == 0:
+        if (collection_errors
+                and all(row.get('track_code') and row.get('pages_tried') for row in collection_errors)
+                and documented_provider_outcome):
+            # Per-track failures have diagnostic evidence from completed provider
+            # attempts. An unavailable optional preview is not a no-racing day.
+            outcome_code, collection_status = 4, "provider_unavailable"
+        elif collection_errors or any(code not in (0, 2) for code in pipeline_codes):
+            # Unexpected execution failures/timeouts must remain hard failures.
+            outcome_code, collection_status = 1, "collection_failed"
+        else:
+            outcome_code, collection_status = 2, "no_fresh_cards"
+
     source_report = {
         "date": date_str,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -602,8 +644,8 @@ def main() -> None:
         "attempted_source_counts": attempted_source_counts,
         "fallback_used": fallback_used,
         "json_discovery_summary": json_discovery.get("summary") if json_discovery else None,
-        "collection_errors": [row for row in t1_rows + t2_tb_report + t2_h_report + t3_report
-                              if row.get('status') == 'collection_error'],
+        "collection_errors": collection_errors,
+        "collection_status": collection_status,
     }
     out_report = RAW_DIR / f"us_source_report_{date_str}.json"
     out_report.write_text(json.dumps(source_report, indent=2), encoding="utf-8")
@@ -618,14 +660,10 @@ def main() -> None:
     print(f"  -> {out_racecards.name}")
     print(f"  -> {out_report.name}")
     print(f"{'='*60}\n")
-    if attempted_source_counts['total_races'] == 0:
-        collection_failed = any(result.get('returncode', 0) not in (0, 2)
-                                for result in (t1_pipeline_result, nyra_result))
-        collection_failed = collection_failed or any(
-            row.get('status') == 'collection_error'
-            for row in t1_rows + t2_tb_report + t2_h_report + t3_report)
-        print('No fresh US races collected; inspect the saved source report', file=sys.stderr)
-        raise SystemExit(1 if collection_failed else 2)
+    if outcome_code:
+        print(f'No fresh US races collected ({collection_status}); inspect the saved source report',
+              file=sys.stderr)
+        raise SystemExit(outcome_code)
 
 
 if __name__ == "__main__":
