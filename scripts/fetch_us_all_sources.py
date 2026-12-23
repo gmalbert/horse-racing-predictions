@@ -44,6 +44,7 @@ import requests
 
 from us_track_sources import EXTRA_TRACKS
 from us_track_collector import pull_tracks
+from us_track_turf_archive import fetch_turf_archive
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -545,12 +546,37 @@ def main() -> None:
     merged_races.extend(t2_tb_races)
     merged_races.extend(t2_h_races)
     merged_races.extend(t3_races)
+    turf_archive_races = []
+    turf_archive_report = {"status": "not_needed"}
+    flat_source_errors = any(
+        row.get("status") == "collection_error" and row.get("group") in ("T1-TB", "T2-TB", "T3")
+        for row in t1_rows + t2_tb_report + t3_report
+    )
+    if flat_source_errors or not any(r.get("type") == "Thoroughbred" for r in merged_races):
+        if os.getenv("US_TURF_ARCHIVE_ALLOWED", "").strip().lower() == "true":
+            turf_archive_report, candidates = fetch_turf_archive(date_str)
+            # Retain the preferred source for every track that supplied runners.
+            # Add only whole missing track cards, not mixed snapshots of one card.
+            primary_tracks = {r.get("track") for r in merged_races}
+            turf_archive_races = [r for r in candidates
+                                  if r.get("track") and r["track"] not in primary_tracks
+                                  and r.get("date") == date_str and r.get("runners")]
+            turf_archive_report["added_races"] = len(turf_archive_races)
+            turf_archive_report["primary_tracks_retained"] = sorted(
+                {r["track"] for r in candidates if r.get("track") in primary_tracks}
+            )
+            merged_races.extend(turf_archive_races)
+        else:
+            turf_archive_report = {"status": "permission_not_configured"}
+        print(f"  Turf Archive: {turf_archive_report['status']}, {len(turf_archive_races)} races")
+
     source_counts = {
         "nyra_races": len(nyra_races),
         "t1_races": len(t1_races),
         "t2_tb_races": len(t2_tb_races),
         "t2_h_races": len(t2_h_races),
         "t3_races": len(t3_races),
+        "turf_archive_races": len(turf_archive_races),
         "total_races": len(merged_races),
     }
 
@@ -612,6 +638,7 @@ def main() -> None:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "elapsed_seconds": round(time.monotonic() - t_start, 1),
         "pipeline_runs": {"t1_all": t1_pipeline_result, "nyra": nyra_result},
+        "turf_archive": turf_archive_report,
         "groups": {"T1": t1_rows, "T2-TB": t2_tb_report, "T2-H": t2_h_report, "T3": t3_report},
         "source_counts": source_counts,
         "attempted_source_counts": attempted_source_counts,

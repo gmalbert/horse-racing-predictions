@@ -196,8 +196,10 @@ def test_workflow_publication_with_dirty_collectors_and_remote_update(tmp_path, 
     assert ('No exported data changes' if workflow_kind == 'export' else 'No US ingestion report changes to commit') in result.stdout
 
 
-@pytest.mark.parametrize('source_returncode', [0, 1])
-def test_slow_sources_do_not_skip_other_tracks_and_errors_stay_failures(tmp_path, monkeypatch, source_returncode):
+@pytest.mark.parametrize('source_returncode, fallback_runners', [(0, False), (1, False), (1, True)])
+def test_slow_sources_do_not_skip_other_tracks_and_errors_stay_failures(
+    tmp_path, monkeypatch, source_returncode, fallback_runners,
+):
     monkeypatch.setattr(sources, 'RAW_DIR', tmp_path)
     monkeypatch.setattr(sys, 'argv', ['collector', '--date', '2026-10-21', '--force'])
     now = [0]
@@ -216,13 +218,51 @@ def test_slow_sources_do_not_skip_other_tracks_and_errors_stay_failures(tmp_path
     monkeypatch.setattr(sources, '_collect_existing_t1', lambda day: ([], [{'track': 'T', 'runners': []}]))
     monkeypatch.setattr(sources, '_collect_t1_canonical_runner_races', lambda day: [])
     monkeypatch.setattr(sources, '_ingest_nyra', lambda day: [])
-    with pytest.raises(SystemExit) as exc:
+    monkeypatch.setenv('US_TURF_ARCHIVE_ALLOWED', 'true')
+    fallback = [{'track': 'PRX', 'date': '2026-10-21', 'runners': [{'horse': 'Runner'}]}] if fallback_runners else []
+    monkeypatch.setattr(sources, 'fetch_turf_archive', lambda day: (
+        {'status': 'ok' if fallback else 'collection_error'}, fallback,
+    ))
+    if fallback_runners:
         sources.main()
-    assert exc.value.code == (1 if source_returncode else 2)
+    else:
+        with pytest.raises(SystemExit) as exc:
+            sources.main()
+        assert exc.value.code == (1 if source_returncode else 2)
     assert groups == ['T2-TB', 'T2-H', 'T3']
     payload = json.loads((tmp_path / 'us_racecards_2026-10-21.json').read_text())
-    assert payload['racecards'] == []
-    assert payload['source_counts']['total_races'] == 0
+    assert payload['racecards'] == fallback
+    assert payload['source_counts']['total_races'] == len(fallback)
+    assert payload['source_counts']['turf_archive_races'] == len(fallback)
+
+
+def test_turf_archive_requires_dated_us_entries_and_excludes_scratches():
+    from us_track_turf_archive import _parse_card
+
+    html = """
+    <main><header class="page-head"><p class="res-date">Monday, December 21, 2026</p></header>
+      <section class="trk-card">
+        <span class="trk-title">Delta Downs <span class="trk-code">(DED)</span></span>
+        <details class="rc-acc">
+          <span class="rc-num">R2</span><span class="rc-time">2:45p</span>
+          <span class="rc-desc">7 1/2f <abbr class="sf" title="Dirt">D</abbr></span>
+          <template><table class="entries"><tbody>
+            <tr><td class="col-pgm"><span class="sc">1A</span></td>
+              <th class="h-name">Runner</th><td class="col-ml">7/2</td></tr>
+            <tr class="scr"><td class="col-pgm"><span class="sc">2</span></td>
+              <th class="h-name">Scratched Runner</th><td class="col-ml">4/1</td></tr>
+          </tbody></table></template>
+        </details>
+      </section>
+    </main>
+    """
+    date = '2026-12-21'
+    url = f'https://turfarchive.com/entries/{date}/'
+    race, = _parse_card(html, date, url)
+    assert (race['track'], race['race_time'], race['distance'], race['surface']) == ('DLD', '2:45 PM ET', '7.5f', 'Dirt')
+    assert [(r['horse'], r['number'], r['ml_odds']) for r in race['runners']] == [('Runner', '1A', '7/2')]
+    assert not _parse_card(html, '2026-12-22', url)
+    assert not _parse_card(html.replace('(DED)', '(WO)'), date, url)
 
 
 def test_cached_empty_cards_cannot_report_success(tmp_path, monkeypatch):
@@ -353,6 +393,14 @@ def test_export_keeps_partial_coverage_with_us_predictions_and_rankings(tmp_path
     assert payload['partial_cards'] == expected
     assert exporter.export_us_top_races(us_dates, today)['partial_cards'] == expected
 
+    report.write_text(json.dumps({'status': 'PARTIAL', 'checks': [
+        {'name': 'thoroughbred_source_coverage', 'ok': False},
+    ]}))
+    exporter.export_predictions(14, today)
+    expected = [{'date': day, 'harness_unverified': False, 'thoroughbred_unverified': True}]
+    assert json.loads(payload_path.read_text())['partial_cards'] == expected
+    assert exporter.export_us_top_races(us_dates, today)['partial_cards'] == expected
+
     report.write_text(json.dumps({'status': 'PASS'}))
     exporter.export_predictions(14, today)
     assert 'partial_cards' not in json.loads(payload_path.read_text())
@@ -380,3 +428,24 @@ def test_independent_fallback_verification_cannot_pass_zero_tracks(tmp_path, mon
     assert checker.main() == 1
     report = json.loads((raw/'us_harness_fallback_check_2026-10-26.json').read_text())
     assert report['status'] == 'FAIL' and report['tracks'] == []
+
+
+def test_harness_verification_uses_second_date_when_today_has_no_harness(tmp_path, monkeypatch):
+    import check_us_harness_fallback as checker
+
+    raw = tmp_path / 'data/raw'
+    raw.mkdir(parents=True)
+    today, tomorrow = '2026-12-21', '2026-12-22'
+    harness = {'type': 'Harness', 'track': 'NTH', 'race_number': 1, 'runners': [{'horse': 'Pacer'}]}
+    for date, races in [(today, []), (tomorrow, [harness])]:
+        (raw / f'us_racecards_{date}.json').write_text(json.dumps({'date': date, 'racecards': races}))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['checker', '--date', today, '--alternate-date', tomorrow])
+
+    def drf_harness(cfg, track, date):
+        assert (track, date) == ('NTH', tomorrow)
+        return {'status': 'ok', 'races': [harness], 'attempts': []}
+
+    monkeypatch.setattr(checker, '_drf_harness', drf_harness)
+    assert checker.main() == 0
+    assert json.loads((raw / f'us_harness_fallback_check_{tomorrow}.json').read_text())['status'] == 'PASS'

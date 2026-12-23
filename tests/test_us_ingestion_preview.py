@@ -32,6 +32,7 @@ WORKFLOW = Path(__file__).resolve().parents[1] / '.github/workflows/us_ingestion
 def test_completed_collection_distinguishes_unavailable_from_crash(
     tmp_path, monkeypatch, pipeline_code, stderr, errors, fallback, expected, status,
 ):
+    monkeypatch.delenv('US_TURF_ARCHIVE_ALLOWED', raising=False)
     monkeypatch.setattr(sources, 'RAW_DIR', tmp_path)
     monkeypatch.setattr(sys, 'argv', ['collector', '--date', DAY, '--force'])
     monkeypatch.setattr(sources, '_run_t1_pipeline', lambda *args: {'returncode': pipeline_code, 'stderr_tail': stderr})

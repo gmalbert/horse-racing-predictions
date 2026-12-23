@@ -29,6 +29,7 @@ INCOMPLETE_CARD_CHECKS = {
     "min_total_runners",
     "coverage_drift_guard",
     "harness_source_coverage",
+    "thoroughbred_source_coverage",
 }
 PARTIAL_EXIT_CODE = 3
 
@@ -104,6 +105,20 @@ def _harness_source_checks(report: dict, racecards: dict) -> list[dict]:
     ok = bool(harness_races) or not failed
     return [{'name': 'harness_source_coverage', 'ok': ok,
              'message': f'{len(harness_races)} harness races; collection failures: {", ".join(failed) or "none"}'}]
+
+
+def _thoroughbred_source_checks(report: dict, racecards: dict) -> list[dict]:
+    """A large harness card must not masquerade as complete Thoroughbred coverage."""
+    rows = [row for group_rows in (report.get("groups") or {}).values()
+            for row in group_rows if row.get("group") in {"T1-TB", "T2-TB", "T3"}]
+    if not rows:
+        return []
+    failed = sorted({row.get("track_code", "unknown") for row in rows
+                     if row.get("status") == "collection_error"})
+    flat = [race for race in racecards.get("racecards", [])
+            if race.get("runners") and race.get("type") == "Thoroughbred"]
+    return [{"name": "thoroughbred_source_coverage", "ok": bool(flat) or not failed,
+             "message": f"{len(flat)} Thoroughbred races; collection failures: {', '.join(failed) or 'none'}"}]
 
 
 def _to_markdown(result: dict) -> str:
@@ -264,6 +279,7 @@ def main() -> int:
     if source_report_exists:
         report = _read_json(source_report_path)
         checks.extend(_harness_source_checks(report, _read_json(racecards_path) if racecards_exists else {}))
+        checks.extend(_thoroughbred_source_checks(report, _read_json(racecards_path) if racecards_exists else {}))
         src_counts = report.get("source_counts") or {}
         report_total = _safe_int(src_counts.get("total_races"), 0)
         checks.append(

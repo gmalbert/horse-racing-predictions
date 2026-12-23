@@ -77,6 +77,7 @@ export interface RaceDetail {
 export interface PartialUsCard {
   date: string;
   harness_unverified: boolean;
+  thoroughbred_unverified?: boolean;
 }
 
 export interface DayPayload {
