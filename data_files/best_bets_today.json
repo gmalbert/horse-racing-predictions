@@ -1,15 +1,13 @@
 {
   "meta": {
     "sport": "HorseRacing",
-    "generated_at": "2026-12-23T16:14:42.316859+00:00",
+    "generated_at": "2026-12-24T16:03:44.313632+00:00",
     "model_version": "1.0.0",
     "tier_definition": "edge-v1",
     "season": "2026",
     "status": "pipeline_pending",
-    "source_files": [
-      "us_predictions_2026-12-23.csv"
-    ],
-    "notes": "No usable source market prices; model fair odds are excluded; Current GB predictions unavailable; only current US inputs were considered"
+    "source_files": [],
+    "notes": "No dated GB or US predictions in the next seven days; historical files were not substituted"
   },
   "bets": []
 }
