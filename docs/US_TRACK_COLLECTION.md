@@ -119,3 +119,52 @@ not carry morning-line odds.
 The pull-request verification directly calls this independent provider for
 every collected harness track and compares race numbers. Zero tracks is a
 failure, so a skipped comparison cannot be reported as successful recovery.
+
+## December 23, 2026: Thoroughbred fallback
+
+The December 23 hosted run's T1-through-T3 diagnostics show DNS errors on the
+Equibase mirror and blocks on the primary site: 16 Northfield harness races
+(135 runners) survived, but no Thoroughbred races did. The following day's
+collection had 24 recorded provider errors and no usable races.
+
+The existing Turf Archive fallback was exercised against its publicly viewable
+dated entries pages. The initial implementation recovered 42 / 30 races for
+December 23 / 24, dropping the entire Turfway card and two standalone-yard
+races of uncertain breed at Turf Paradise. The repaired parser recovered 51
+Thoroughbred races / 453 runners across six tracks on December 23, and 30 /
+260 across three tracks on December 24. All accepted runners had a reported
+morning line and weight. The two unclassified short-distance cards remain
+excluded, not mislabeled. Replays use aggregate diagnostic counts only; no
+third-party card content is checked in as test data.
+
+**Do not enable production collection until reuse has been authorized.**
+Turf Archive's [source statement](https://turfarchive.com/about/) identifies
+DRF as its entries and morning-line supplier. Public visibility and an allowed
+robots path are not evidence of permission to republish that information.
+Set repository Actions variable `US_TURF_ARCHIVE_ALLOWED=true` only after
+confirming the applicable data rights include the intended collection and
+public display. The fallback defaults off; it emits
+`permission_not_configured` without contacting the site otherwise.
+For authorized local runs, use the equivalent environment variable.
+If enabled, it adds dated cards only for tracks missing from the primary
+collection, never replaces an available primary track or publishes
+placeholder runners. A missing Thoroughbred feed is independently flagged
+as partial even if harness volume is large.
+
+Other options:
+- [MoviOdds racing API](https://moviodds.com/bet365-horse-racing-odds-api/) is
+  available with the existing free account and [terms](https://moviodds.com/terms/)
+  allow own-site use, subject to its restrictions. Its racecard data is worth
+  evaluating; it returns sportsbook fixed prices, not track morning lines.
+  Do not insert those into `ml_odds` or bypass the morning-line guard.
+  Actual US track coverage and the detailed-card field availability remain
+  to be verified with the account's key.
+- The existing Racing API account is free; its North American coverage is a
+  separate add-on, currently unavailable to new add-on subscribers. It is
+  not a drop-in US provider on the current plan.
+- [HorseRaceDatabase's US/Canada API](https://horseracedatabase.com/product/usa-canada-dataset-api-subscription/)
+  publishes about 90 tracks' racecards; its public-site
+  [publisher licence](https://horseracedatabase.com/licensing/) is separate
+  (US/Canada bundle advertised at EUR 79/month). It provides fixed market
+  prices rather than assured track morning lines. Verify the exact fields
+  and redistribution scope before buying or integrating.

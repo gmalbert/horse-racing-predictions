@@ -23,24 +23,34 @@ def check_track(item, date_str):
             'runners': sum(len(r['runners']) for r in races), 'attempts': response['attempts']}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--date', required=True)
-    args = parser.parse_args()
-    datetime.strptime(args.date, '%Y-%m-%d')
-    raw = Path('data/raw')
-    cards = json.loads((raw / f'us_racecards_{args.date}.json').read_text(encoding='utf-8'))
-    if cards.get('date') != args.date or cards.get('fallback_used'):
+def expected_harness_races(raw, date):
+    datetime.strptime(date, '%Y-%m-%d')
+    cards = json.loads((raw / f'us_racecards_{date}.json').read_text(encoding='utf-8'))
+    if cards.get('date') != date or cards.get('fallback_used'):
         raise SystemExit('Fallback verification requires fresh cards for the requested date')
     expected = {}
     for race in cards.get('racecards', []):
         if race.get('type') == 'Harness' and race.get('runners'):
             expected.setdefault(race['track'], set()).add(race['race_number'])
+    return expected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--date', required=True)
+    parser.add_argument('--alternate-date', help='Fresh card to check if the first date has no harness races')
+    args = parser.parse_args()
+    raw = Path('data/raw')
+    date = args.date
+    expected = expected_harness_races(raw, date)
+    if not expected and args.alternate_date:
+        date = args.alternate_date
+        expected = expected_harness_races(raw, date)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        tracks = list(pool.map(lambda item: check_track(item, args.date), expected.items()))
-    report = {'date': args.date, 'generated_at_utc': datetime.now(timezone.utc).isoformat(),
+        tracks = list(pool.map(lambda item: check_track(item, date), expected.items()))
+    report = {'date': date, 'generated_at_utc': datetime.now(timezone.utc).isoformat(),
               'status': 'PASS' if tracks and all(t['status'] == 'PASS' for t in tracks) else 'FAIL', 'tracks': tracks}
-    path = raw / f'us_harness_fallback_check_{args.date}.json'
+    path = raw / f'us_harness_fallback_check_{date}.json'
     path.write_text(json.dumps(report, indent=2), encoding='utf-8')
     for track in tracks:
         print(f"{track['track']}: independent provider {track['status']}, {len(track['collected_races'])} races, {track['runners']} runners")
