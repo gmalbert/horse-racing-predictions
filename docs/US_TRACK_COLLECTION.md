@@ -8,9 +8,11 @@ additional-source groups use `us_track_collector.py`.
 
 Thoroughbred and quarter-horse collectors request the dated Equibase full card
 on `tvg.equibase.com`, with `www.equibase.com` and the official track page as
-fallbacks. Harness collectors use USTA's mobile track listing, select the link
-whose text matches the requested full date, and load that card. They do not
-invent an API endpoint or assume that a track's homepage contains runners.
+fallbacks. Equibase requests only happen when `US_EQUIBASE_ALLOWED=true`; see
+"Equibase access control" below. Harness collectors use USTA's mobile track
+listing, select the link whose text matches the requested full date, and load
+that card. They do not invent an API endpoint or assume that a track's homepage
+contains runners.
 
 Verified source examples:
 
@@ -61,6 +63,26 @@ drift checks.
 Empty canonical outputs retain CSV headers. Blank legacy history CSVs can be
 read and repaired by a subsequent append, and runner identity is included in
 deduplication so runners in the same race do not overwrite one another.
+
+## Equibase access control
+
+Equibase collection is opt-in. Requests to `*.equibase.com` are made only when
+`US_EQUIBASE_ALLOWED=true` (or the repository Actions variable of the same
+name); otherwise no network request is made and the attempt is recorded as
+`permission_not_configured`. The gate sits in `us_track_collector.fetch_page`,
+so discovered links cannot bypass it.
+
+A confirmed block from any host (HTTP 401/403 or an anti-bot page) opens a
+circuit for that host for the remainder of the collection run: later requests
+to the same host are skipped and recorded as `blocked` instead of requesting
+it again. DNS failures stay diagnostic (`dns`) and do not open the circuit.
+The circuit resets at the start of each `pull_tracks` run.
+
+The TVG historical-results workflow (`fetch_tvg_results.py`) calls
+`api.tvg.com`, not an Equibase host, so the flag does not apply there. The
+legacy `equibase_scraper.py` and `fetch_equibase_*` scripts are not scheduled
+by any workflow; the Equibase parser remains available for offline
+regression tests and any future expressly authorized feed.
 
 ## Verification on October 25, 2026
 

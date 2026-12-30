@@ -10,6 +10,7 @@ import argparse
 import asyncio
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import urljoin, urlparse
@@ -21,6 +22,27 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 BLOCK_MARKERS = ("pardon our interruption", "access denied", "just a moment", "verify you are human", "captcha")
+EQUIBASE_HOSTS = ("tvg.equibase.com", "www.equibase.com")
+_BLOCKED_HOSTS = set()
+
+
+def equibase_allowed():
+    """Equibase requests are opt-in until authorized automated access exists."""
+    return os.getenv("US_EQUIBASE_ALLOWED", "").strip().lower() == "true"
+
+
+def reset_blocked_hosts():
+    """Start each collection run with an empty blocked-host circuit."""
+    _BLOCKED_HOSTS.clear()
+
+
+def _host(url):
+    return (urlparse(url).hostname or "").lower()
+
+
+def _is_equibase(url):
+    host = _host(url)
+    return host == "equibase.com" or host.endswith(".equibase.com")
 
 
 def clean(value):
@@ -323,6 +345,19 @@ def _parse_usta_desktop(html, url, code, cfg, date_str):
 
 async def fetch_page(context, url):
     """HTTP/1.1 first; fresh browser tab per retry, always closed after failure."""
+    host = _host(url)
+    if _is_equibase(url) and not equibase_allowed():
+        return {"url": url, "status_code": None, "html": "", "text": "",
+                "error_kind": "permission_not_configured",
+                "attempts": [{"url": url, "transport": "equibase", "status_code": None,
+                              "error_kind": "permission_not_configured",
+                              "error": "US_EQUIBASE_ALLOWED is not enabled; no Equibase request made"}]}
+    if host in _BLOCKED_HOSTS:
+        return {"url": url, "status_code": None, "html": "", "text": "",
+                "error_kind": "blocked",
+                "attempts": [{"url": url, "transport": "circuit-breaker", "status_code": None,
+                              "error_kind": "blocked",
+                              "error": f"{host} returned a confirmed block earlier in this run"}]}
     attempts = []
     for transport in ("http", "browser"):
         page = None
@@ -340,6 +375,8 @@ async def fetch_page(context, url):
             attempts.append({"url": url, "final_url": final, "transport": transport,
                              "status_code": status, "error_kind": kind, "error": None,
                              "response_excerpt": text[:500] if kind else ''})
+            if kind == "blocked":
+                _BLOCKED_HOSTS.add(host)
             # Do not retry access denials/404s as if they were transport failures.
             # Try a separate, public entry provider instead.
             if kind or len(text) > 200 or transport == "browser":
@@ -446,7 +483,7 @@ async def collect_track(context, code, cfg, date_str, *, attempts=None):
     if cfg.get("equibase"):
         stamp = datetime.strptime(date_str, "%Y-%m-%d").strftime("%m%d%y")
         queue.extend(f"https://{host}/static/entry/{cfg['equibase']}{stamp}USA-EQB.html"
-                     for host in ("tvg.equibase.com", "www.equibase.com"))
+                     for host in EQUIBASE_HOSTS)
     queue.append(cfg["url"])
     visited = set()
     while queue and len(visited) < 7:
@@ -535,6 +572,7 @@ async def collect_track(context, code, cfg, date_str, *, attempts=None):
 
 
 async def pull_tracks(tracks, date_str):
+    reset_blocked_hosts()
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         # HTTP/1.1 transport is used first. This also avoids known broken HTTP/2

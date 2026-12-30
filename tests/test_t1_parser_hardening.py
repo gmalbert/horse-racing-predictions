@@ -605,6 +605,7 @@ def test_transport_retry_uses_a_new_page_and_preserves_full_errors(monkeypatch):
 
 
 def test_blocked_track_recovers_from_independent_provider(monkeypatch):
+    monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
     seen = []
     async def fetch(context, url):
         seen.append(url)
@@ -618,6 +619,61 @@ def test_blocked_track_recovers_from_independent_provider(monkeypatch):
     assert record['status'] == 'ok' and len(record['racecards']) == 1
     assert len(seen) == 2
     assert record['attempts'][0]['error_kind'] == 'blocked'
+
+
+def test_equibase_requests_require_permission(monkeypatch):
+    collector.reset_blocked_hosts()
+    monkeypatch.delenv('US_EQUIBASE_ALLOWED', raising=False)
+    requested = []
+    def http_get(url):
+        requested.append(url)
+        return 404, url, ''
+    monkeypatch.setattr(collector, '_http_get', http_get)
+    try:
+        record = asyncio.run(collector.collect_track(None, 'PRX', ALL_TRACKS['PRX'], '2026-10-26'))
+    finally:
+        collector.reset_blocked_hosts()
+    assert not any('equibase.com' in url for url in requested)
+    permission = [a for a in record['attempts'] if a.get('error_kind') == 'permission_not_configured']
+    assert {a['url'] for a in permission} == {
+        'https://tvg.equibase.com/static/entry/PRX102626USA-EQB.html',
+        'https://www.equibase.com/static/entry/PRX102626USA-EQB.html'}
+    assert record['status'] == 'collection_error' and record['racecards'] == []
+
+
+def test_equibase_requests_enabled_only_with_permission(monkeypatch):
+    collector.reset_blocked_hosts()
+    monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
+    requested = []
+    def http_get(url):
+        requested.append(url)
+        return 404, url, ''
+    monkeypatch.setattr(collector, '_http_get', http_get)
+    try:
+        asyncio.run(collector.collect_track(None, 'PRX', ALL_TRACKS['PRX'], '2026-10-26'))
+    finally:
+        collector.reset_blocked_hosts()
+    assert 'https://tvg.equibase.com/static/entry/PRX102626USA-EQB.html' in requested
+
+
+def test_blocked_host_stops_further_requests_in_run(monkeypatch):
+    collector.reset_blocked_hosts()
+    monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
+    requested = []
+    def http_get(url):
+        requested.append(url)
+        return 403, url, 'Access Denied'
+    monkeypatch.setattr(collector, '_http_get', http_get)
+    try:
+        first = asyncio.run(collector.collect_track(None, 'PRX', ALL_TRACKS['PRX'], '2026-10-26'))
+        second = asyncio.run(collector.collect_track(None, 'CT', ALL_TRACKS['CT'], '2026-10-26'))
+    finally:
+        collector.reset_blocked_hosts()
+    assert sum('tvg.equibase.com' in url for url in requested) == 1
+    assert sum('www.equibase.com' in url for url in requested) == 1
+    assert first['status'] == 'collection_error' and second['status'] == 'collection_error'
+    skipped = [a for a in second['attempts'] if a.get('transport') == 'circuit-breaker']
+    assert skipped and all(a['error_kind'] == 'blocked' for a in skipped)
 
 
 def test_usta_selects_requested_date_instead_of_latest_card(monkeypatch):
