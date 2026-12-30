@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-30T14:20:02.419033+00:00",
+  "status": "PARTIAL",
+  "checks": [
+    {
+      "name": "racecards_file_exists",
+      "ok": true,
+      "message": "data/raw/us_racecards_2026-12-31.json"
+    },
+    {
+      "name": "source_report_exists",
+      "ok": true,
+      "message": "data/raw/us_source_report_2026-12-31.json"
+    },
+    {
+      "name": "min_total_races",
+      "ok": true,
+      "message": "10 >= 8"
+    },
+    {
+      "name": "min_total_runners",
+      "ok": true,
+      "message": "119 >= 50"
+    },
+    {
+      "name": "min_ml_odds_coverage",
+      "ok": true,
+      "message": "100.0% >= 50.0%"
+    },
+    {
+      "name": "coverage_drift_guard",
+      "ok": false,
+      "message": "today=10 vs median=25.0, min_allowed=12.5"
+    },
+    {
+      "name": "harness_source_coverage",
+      "ok": true,
+      "message": "0 harness races; collection failures: none"
+    },
+    {
+      "name": "thoroughbred_source_coverage",
+      "ok": false,
+      "message": "0 Thoroughbred races; collection failures: CBY, CD, CT, DMR, ELP, FG, GP, HOU, KEE, LS, MNR, MTH, OP, PEN, PID, PRX, SA, TAM"
+    },
+    {
+      "name": "source_report_total_matches_racecards",
+      "ok": true,
+      "message": "report_total=10, racecards_total=10"
+    }
+  ],
+  "metrics": {
+    "total_races": 10,
+    "total_runners": 119,
+    "unique_tracks": 1,
+    "runners_with_ml_odds": 119,
+    "ml_odds_coverage": 1.0,
+    "historical_median_total_races": 25.0
+  },
+  "alerts": [
+    "Coverage drift detected: race volume significantly below recent baseline."
+  ]
+}
