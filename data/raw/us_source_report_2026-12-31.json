@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "generated_at_utc": "2026-12-30T14:20:02.281033+00:00",
-  "elapsed_seconds": 287.9,
+  "generated_at_utc": "2026-12-31T14:29:37.134200+00:00",
+  "elapsed_seconds": 295.7,
   "pipeline_runs": {
     "t1_all": {
       "command": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python scripts/run_t1_all_daily_pipeline.py --date 2026-12-31 --days 1",
@@ -497,7 +497,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710056-PHX 1798640117 3536559573\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770042-PAO 1798727085 2688465638\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/01-03-2027?header=Y",
@@ -506,7 +506,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710044-PHX 1798640118 3182276104\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770024-PAO 1798727085 1581448739\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
@@ -515,7 +515,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710130-PHX 1798640118 1190116385\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770021-PAO 1798727085 2315223785\nVarnish cache server"
           },
           {
             "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
@@ -524,7 +524,7 @@
             "status_code": 403,
             "error_kind": "blocked",
             "error": null,
-            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710024-PHX 1798640118 4179689904\nVarnish cache server"
+            "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770055-PAO 1798727085 675295166\nVarnish cache server"
           }
         ],
         "race_section_count": 0
@@ -759,7 +759,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Nfld (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f289d67ed50>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Nfld (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe59e990690>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Nfld",
@@ -778,7 +778,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f289d7ef210>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe59e99bf10>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://mgmnorthfieldpark.mgmresorts.com/en/racing.html",
@@ -808,7 +808,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=ScD (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f289d69c150>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=ScD (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe59e990990>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=ScD",
@@ -827,7 +827,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f289d7eed90>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe59e99b610>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.caesars.com/scioto-downs/racing",
@@ -862,7 +862,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=RcR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f289d69f190>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=RcR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe59e9931d0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=RcR",
@@ -881,7 +881,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f289d6a6b90>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe59e99aed0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.rosecroft.com/",
@@ -907,7 +907,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Aces (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f289c468190>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=Aces (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe59e921e90>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=Aces",
@@ -926,7 +926,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f289c4d9610>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe58ef43510>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://runaces.com/racing/live-racing/",
@@ -952,7 +952,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=PRc (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f289c4dad90>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=PRc (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe58ef21a50>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=PRc",
@@ -971,7 +971,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f289c468190>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe58ef4a410>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.plainridgeparkcasino.com/racing",
@@ -997,7 +997,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=CalX (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f2894f49a50>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=CalX (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7fe58ef13dd0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=CalX",
@@ -1016,7 +1016,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f2894e71e50>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7fe59c61d0d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://calxharness.com/",
@@ -1074,6 +1074,46 @@
           {
             "url": "https://www.gulfstreampark.com/",
             "final_url": "https://www.gulfstreampark.com/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-31/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-31/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-31/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-31/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-31/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-31/",
+            "transport": "http",
+            "status_code": 200,
+            "error_kind": null,
+            "error": null,
+            "response_excerpt": "",
+            "card_status": "unsupported_source"
+          },
+          {
+            "url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-31/",
+            "final_url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-31/",
             "transport": "http",
             "status_code": 200,
             "error_kind": null,
@@ -1242,7 +1282,7 @@
             "status_code": 404,
             "error_kind": "not_found",
             "error": null,
-            "response_excerpt": "Page Not Found\nSkip to content\nDel Mar Thoroughbred Club\nBet Now\nMenu\nHome Page\nBet Now\nSign In\n53 \u00b0F\n/\nWind:\n7 mph (NE)\nNo Racing Today\n/\nGates:\nClosed\n/\nFirst Post:\nClosed\nPage Not Found\nThe page you are trying to access may not yet be available.\nMore About Del Mar's Sponsors\nTrack\nRules & Regulations\nResponsible Gambling\nTrack Safety\nGeneral\nContact Us\nEn Espa\u00f1ol\nEmployment\nLegal\nTerms & Conditions\nPrivacy Policy\nPrivacy Preferences\n\u00a92026 Del Mar Thoroughbred Club\nWebsite Designed & Maintaine"
+            "response_excerpt": "Page Not Found\nSkip to content\nDel Mar Thoroughbred Club\nBet Now\nMenu\nHome Page\nBet Now\nSign In\n55 \u00b0F\n/\nWind:\n8 mph (SSE)\nNo Racing Today\n/\nGates:\nClosed\n/\nFirst Post:\nClosed\nPage Not Found\nThe page you are trying to access may not yet be available.\nMore About Del Mar's Sponsors\nTrack\nRules & Regulations\nResponsible Gambling\nTrack Safety\nGeneral\nContact Us\nEn Espa\u00f1ol\nEmployment\nLegal\nTerms & Conditions\nPrivacy Policy\nPrivacy Preferences\n\u00a92026 Del Mar Thoroughbred Club\nWebsite Designed & Maintain"
           }
         ],
         "race_section_count": 0
@@ -1396,7 +1436,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=M (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f87e99b9d10>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=M (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f9a642d78d0>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=M",
@@ -1415,7 +1455,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f87e88df3d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f9a5df9e0d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://playmeadowlands.com/",
@@ -1451,7 +1491,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=YR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f87e8884a50>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=YR (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f9a5c943690>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=YR",
@@ -1470,7 +1510,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f87e997c210>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f9a5d5c0610>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://empirecitycasino.mgmresorts.com/en/racing.html",
@@ -1500,7 +1540,7 @@
             "transport": "http",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=HoP (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f87e9980e10>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
+            "error": "HTTPSConnectionPool(host='m.ustrotting.com', port=443): Max retries exceeded with url: /entriesandresults/tracklist.cfm?track_code=HoP (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.ustrotting.com', port=443) at 0x7f9a5d865c90>, 'Connection to m.ustrotting.com timed out. (connect timeout=8)'))"
           },
           {
             "url": "https://m.ustrotting.com/entriesandresults/tracklist.cfm?track_code=HoP",
@@ -1519,7 +1559,7 @@
             "transport": "usta-desktop",
             "status_code": null,
             "error_kind": "timeout",
-            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f87e88dd4d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
+            "error": "HTTPSConnectionPool(host='racing.ustrotting.com', port=443): Max retries exceeded with url: /default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='racing.ustrotting.com', port=443) at 0x7f9a5d5c27d0>, 'Connection to racing.ustrotting.com timed out. (connect timeout=5)'))"
           },
           {
             "url": "https://www.caesars.com/harrahs-hoosier-park/racing",
@@ -2126,7 +2166,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710056-PHX 1798640117 3536559573\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770042-PAO 1798727085 2688465638\nVarnish cache server"
         },
         {
           "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/01-03-2027?header=Y",
@@ -2135,7 +2175,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710044-PHX 1798640118 3182276104\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770024-PAO 1798727085 1581448739\nVarnish cache server"
         },
         {
           "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-05-2026?header=Y",
@@ -2144,7 +2184,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710130-PHX 1798640118 1190116385\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770021-PAO 1798727085 2315223785\nVarnish cache server"
         },
         {
           "url": "https://www.drf.com/race-entries/track/LA/country/USA/date/12-06-2026?header=Y",
@@ -2153,7 +2193,7 @@
           "status_code": 403,
           "error_kind": "blocked",
           "error": null,
-          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-phx1710024-PHX 1798640118 4179689904\nVarnish cache server"
+          "response_excerpt": "403 Forbidden\nError 403 Forbidden\nForbidden\nError 54113\nDetails: cache-pao-kpao1770055-PAO 1798727085 675295166\nVarnish cache server"
         }
       ],
       "race_section_count": 0
@@ -2415,6 +2455,46 @@
           "error": null,
           "response_excerpt": "",
           "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-31/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/entries/2026-12-31/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-31/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/carryovers/2026-12-31/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-31/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/changes/2026-12-31/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
+        },
+        {
+          "url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-31/",
+          "final_url": "https://www.gulfstreampark.com/racing-information/stewards/2026-12-31/",
+          "transport": "http",
+          "status_code": 200,
+          "error_kind": null,
+          "error": null,
+          "response_excerpt": "",
+          "card_status": "unsupported_source"
         }
       ],
       "race_section_count": 0
@@ -2577,7 +2657,7 @@
           "status_code": 404,
           "error_kind": "not_found",
           "error": null,
-          "response_excerpt": "Page Not Found\nSkip to content\nDel Mar Thoroughbred Club\nBet Now\nMenu\nHome Page\nBet Now\nSign In\n53 \u00b0F\n/\nWind:\n7 mph (NE)\nNo Racing Today\n/\nGates:\nClosed\n/\nFirst Post:\nClosed\nPage Not Found\nThe page you are trying to access may not yet be available.\nMore About Del Mar's Sponsors\nTrack\nRules & Regulations\nResponsible Gambling\nTrack Safety\nGeneral\nContact Us\nEn Espa\u00f1ol\nEmployment\nLegal\nTerms & Conditions\nPrivacy Policy\nPrivacy Preferences\n\u00a92026 Del Mar Thoroughbred Club\nWebsite Designed & Maintaine"
+          "response_excerpt": "Page Not Found\nSkip to content\nDel Mar Thoroughbred Club\nBet Now\nMenu\nHome Page\nBet Now\nSign In\n55 \u00b0F\n/\nWind:\n8 mph (SSE)\nNo Racing Today\n/\nGates:\nClosed\n/\nFirst Post:\nClosed\nPage Not Found\nThe page you are trying to access may not yet be available.\nMore About Del Mar's Sponsors\nTrack\nRules & Regulations\nResponsible Gambling\nTrack Safety\nGeneral\nContact Us\nEn Espa\u00f1ol\nEmployment\nLegal\nTerms & Conditions\nPrivacy Policy\nPrivacy Preferences\n\u00a92026 Del Mar Thoroughbred Club\nWebsite Designed & Maintain"
         }
       ],
       "race_section_count": 0
