@@ -951,6 +951,22 @@ def test_drf_harness_preserves_identity_odds_and_actual_date():
     assert races[0]['purse'] == '15,000' and races[0]['type'] == 'Harness'
 
 
+def test_drf_harness_ignores_weather_track_mismatch_and_keeps_valid_races():
+    import copy
+    payload = copy.deepcopy(DRF_CARD)
+    payload['weather']['trackId'] = 'OTHER'
+    payload['races'].append({
+        'raceKey': {'trackId': 'YR', 'country': 'USA', 'raceNumber': 2},
+        'selectedDate': '10-27-2026', 'postTimeLong': 1793141100000,
+        'runners': [{'horseName': 'Wrong Date', 'programNumber': '1'}],
+    })
+
+    races = collector._parse_drf_harness(payload, 'YR', 'YON', ALL_TRACKS['YON'],
+                                          '2026-10-26', 'https://harness.drf.com/')
+
+    assert [race['race_number'] for race in races] == [1]
+
+
 @pytest.mark.parametrize('field,value', [('selectedDate', '10-27-2026'),
     ('postTimeLong', 1793141100000), ('hasResults', True), ('isCancelled', True)])
 def test_drf_harness_rejects_wrong_dates_or_completed_cards(field, value):

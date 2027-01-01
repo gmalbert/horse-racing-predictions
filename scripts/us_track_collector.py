@@ -142,7 +142,10 @@ def _http_get(url):
 def _parse_drf_harness(payload, track_id, code, cfg, date_str, url):
     """Validate DRF's public entry-page data against track and actual post date."""
     stamp = datetime.strptime(date_str, '%Y-%m-%d').strftime('%m-%d-%Y')
-    if payload.get('weather', {}).get('trackId') != track_id or not payload.get('isData'):
+    # DRF's weather block can be missing or keyed differently from the entry
+    # card. Validate identity from each raceKey instead of rejecting the whole
+    # card based on this ancillary metadata.
+    if not payload.get('isData'):
         return []
     races = []
     for race in payload.get('races', []):
@@ -151,13 +154,19 @@ def _parse_drf_harness(payload, track_id, code, cfg, date_str, url):
             continue
         # selectedDate alone can echo a request. The actual post timestamp must
         # also agree; DRF's legacy raceKey.raceDate serialization is unreliable.
+        selected_date = str(race.get('selectedDate') or '').strip()
+        if selected_date != stamp and selected_date != date_str:
+            continue
         post_ms = race.get('postTimeLong')
         if (key.get('trackId') != track_id or key.get('country') != 'USA'
-                or race.get('selectedDate') != stamp or not isinstance(post_ms, (int, float))):
-            return []
-        actual_day = datetime.fromtimestamp(post_ms / 1000, timezone.utc).astimezone(ZoneInfo('America/New_York')).date()
+                or not isinstance(post_ms, (int, float))):
+            continue
+        # Accommodate both Unix seconds and milliseconds while keeping the
+        # requested US local race date as the final authority.
+        timestamp_seconds = post_ms / 1000 if abs(post_ms) >= 100_000_000_000 else post_ms
+        actual_day = datetime.fromtimestamp(timestamp_seconds, timezone.utc).astimezone(ZoneInfo('America/New_York')).date()
         if actual_day.isoformat() != date_str:
-            return []
+            continue
         runners = []
         for runner in race.get('runners') or []:
             if runner.get('scratchIndicator'):
@@ -174,14 +183,17 @@ def _parse_drf_harness(payload, track_id, code, cfg, date_str, url):
                             'jockey': driver, 'driver': driver, 'trainer': person('trainer'),
                             'ml_odds': str(runner.get('morningLineOdds') or ''), 'weight': ''})
         if not runners:
-            return []
+            continue
+        race_number = key.get('raceNumber')
+        if race_number is None:
+            continue
         description = race.get('raceTypeDescription') or ''
         purse = re.search(r'Purse:\s*\$([\d,]+)', description, re.I)
         distance = clean(description.split('|', 1)[0])
         if distance.upper() == 'ONE MILE':
             distance = '1 mile'
-        races.append({'race': f"Race {key['raceNumber']}", 'race_number': key['raceNumber'],
-                      'race_name': race.get('raceName') or f"Race {key['raceNumber']}",
+        races.append({'race': f"Race {race_number}", 'race_number': race_number,
+                      'race_name': race.get('raceName') or f"Race {race_number}",
                       'race_time': race.get('postTime') or '', 'date': date_str, 'track': code,
                       'course': cfg['name'], 'type': 'Harness', 'distance': distance,
                       'surface': race.get('surfaceDescription') or '', 'race_class': race.get('raceClass') or '',
