@@ -82,6 +82,8 @@ htmlcov/
 /tests/*
 !/tests/test_freshness_repairs.py
 !/tests/test_vpn_egress.py
+!/tests/test_tvg_entries.py
+!/tests/test_equibase_challenge.py
 !web/tests/
 !web/tests/**
 web/tests/__pycache__/

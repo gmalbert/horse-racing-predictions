@@ -13,17 +13,24 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 import requests
 
+from vpn_egress import browser_proxy_options
+
 ROOT = Path(__file__).resolve().parents[1]
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 BLOCK_MARKERS = ("pardon our interruption", "access denied", "just a moment", "verify you are human", "captcha")
 EQUIBASE_HOSTS = ("tvg.equibase.com", "www.equibase.com")
 _BLOCKED_HOSTS = set()
+# The Imperva interstitial resolves per browser session; a rejected session stays
+# pinned, so only a fresh context earns another verdict. Roughly a third pass.
+EQUIBASE_CHALLENGE_RETRIES = 2
+EQUIBASE_CHALLENGE_WAIT = 15.0
 
 
 def equibase_allowed():
@@ -43,6 +50,17 @@ def _host(url):
 def _is_equibase(url):
     host = _host(url)
     return host == "equibase.com" or host.endswith(".equibase.com")
+
+
+def _equibase_challenge(text):
+    """Classify an Equibase interstitial: pending (solvable) or rejected (pinned)."""
+    lower = text.lower()
+    if "request unsuccessful" in lower:
+        return "rejected"
+    if any(marker in lower for marker in ("pardon our interruption", "please stand by",
+                                          "verify you are human", "captcha")):
+        return "pending"
+    return None
 
 
 def clean(value):
@@ -331,7 +349,54 @@ def _parse_usta_desktop(html, url, code, cfg, date_str):
     return [r for r in races if r['runners']]
 
 
-async def fetch_page(context, url):
+async def _equibase_challenge_sessions(page, new_context, url, status, final, html, text, attempts):
+    """Wait for the Imperva verdict, retrying pinned sessions with fresh cookies.
+
+    The challenge issues a per-session verdict and only some fresh browser
+    sessions pass. A "Request unsuccessful" verdict stays pinned to its session,
+    so every retry gets a new context instead of reloading the same one.
+    """
+    extra_contexts = []
+    resolved = False
+    try:
+        for session in range(1 + EQUIBASE_CHALLENGE_RETRIES):
+            deadline = time.monotonic() + EQUIBASE_CHALLENGE_WAIT
+            state = _equibase_challenge(text)
+            while state not in (None, "rejected") and time.monotonic() < deadline:
+                await page.wait_for_timeout(2500)
+                html = await page.content()
+                text = soup_text(html)
+                state = _equibase_challenge(text)
+            resolved = state is None and bool(text.strip())
+            attempts.append({"url": url, "transport": "equibase-challenge", "session": session + 1,
+                             "state": state, "resolved": resolved,
+                             "error_kind": None if resolved else "challenge",
+                             "response_excerpt": text[:300]})
+            if resolved:
+                return status, page.url, html, text, None
+            if session == EQUIBASE_CHALLENGE_RETRIES:
+                break
+            try:
+                if new_context is not None:
+                    extra = await new_context()
+                    extra_contexts.append(extra)
+                    page = await extra.new_page()
+                await page.goto(url, wait_until="domcontentloaded", timeout=18000)
+                await page.wait_for_timeout(800)
+                final = page.url
+                html = await page.content()
+                text = soup_text(html)
+            except Exception as exc:
+                attempts.append({"url": url, "transport": "equibase-challenge", "session": session + 2,
+                                 "error_kind": error_kind(str(exc)), "error": str(exc)})
+                html, text = "", ""
+    finally:
+        for extra in extra_contexts:
+            await extra.close()
+    return status, final, html, text, "blocked"
+
+
+async def fetch_page(context, url, *, new_context=None):
     """HTTP/1.1 first; fresh browser tab per retry, always closed after failure."""
     host = _host(url)
     if _is_equibase(url) and not equibase_allowed():
@@ -347,6 +412,7 @@ async def fetch_page(context, url):
                               "error_kind": "blocked",
                               "error": f"{host} returned a confirmed block earlier in this run"}]}
     attempts = []
+    is_equibase = _is_equibase(url)
     for transport in ("http", "browser"):
         page = None
         try:
@@ -360,10 +426,21 @@ async def fetch_page(context, url):
             text = soup_text(html)
             blocked = status in (401, 403) or any(m in text.lower() for m in BLOCK_MARKERS)
             kind = error_kind("", status, text) if blocked or (status and status >= 400) else None
+            challenge = _equibase_challenge(text) if is_equibase else None
             attempts.append({"url": url, "final_url": final, "transport": transport,
-                             "status_code": status, "error_kind": kind, "error": None,
-                             "response_excerpt": text[:500] if kind else ''})
-            if kind == "blocked":
+                             "status_code": status, "error_kind": None if challenge else kind,
+                             "challenge_state": challenge, "error": None,
+                             "response_excerpt": text[:500] if (kind or challenge) else ''})
+            if challenge:
+                # An interstitial is not a verdict: only browser sessions that all
+                # fail to clear it make the block real.
+                if transport == "http":
+                    continue
+                status, final, html, text, kind = await _equibase_challenge_sessions(
+                    page, new_context, url, status, final, html, text, attempts)
+                if kind == "blocked":
+                    _BLOCKED_HOSTS.add(host)
+            elif kind == "blocked":
                 _BLOCKED_HOSTS.add(host)
             # Do not retry access denials/404s as if they were transport failures.
             # Try a separate, public entry provider instead.
@@ -460,7 +537,7 @@ def parse_entries(html, url, code, cfg, date_str):
     return races, "ok" if races else "no_runner_tables"
 
 
-async def collect_track(context, code, cfg, date_str, *, attempts=None):
+async def collect_track(context, code, cfg, date_str, *, attempts=None, new_context=None):
     datetime.strptime(date_str, "%Y-%m-%d")
     attempts = [] if attempts is None else attempts
     races, documents = [], []
@@ -479,7 +556,7 @@ async def collect_track(context, code, cfg, date_str, *, attempts=None):
         if url in visited:
             continue
         visited.add(url)
-        page = await fetch_page(context, url)
+        page = await fetch_page(context, url, new_context=new_context)
         attempts.extend(page["attempts"])
         documents.append(page)
         if page["error_kind"]:
@@ -564,24 +641,35 @@ async def pull_tracks(tracks, date_str):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         # HTTP/1.1 transport is used first. This also avoids known broken HTTP/2
-        # server implementations when browser rendering is necessary.
-        browser = await p.chromium.launch(headless=True, args=["--disable-http2"])
+        # server implementations when browser rendering is necessary. When a VPN
+        # proxy is configured (RACING_POST_PROXY_URL), the browser routes through
+        # the selected exit; Playwright does not inherit HTTP_PROXY itself.
+        proxy_options = browser_proxy_options()
+        browser = await p.chromium.launch(
+            headless=True,
+            args=["--disable-http2", *proxy_options.get("args", [])],
+            **({"proxy": proxy_options["proxy"]} if proxy_options.get("proxy") else {}))
         try:
             semaphore = asyncio.Semaphore(3)
             async def one(code, cfg):
                 async with semaphore:
                     context = None
                     attempts = []
+                    # Equibase tracks get a longer budget: the challenge handshake
+                    # can spend up to a minute across fresh sessions.
+                    budget = 100 if cfg.get("equibase") else 70
                     try:
                         try:
                             context = await browser.new_context(user_agent=USER_AGENT)
-                            result = await asyncio.wait_for(collect_track(context, code, cfg, date_str,
-                                                                          attempts=attempts), timeout=70)
+                            result = await asyncio.wait_for(
+                                collect_track(context, code, cfg, date_str, attempts=attempts,
+                                              new_context=lambda: browser.new_context(user_agent=USER_AGENT)),
+                                timeout=budget)
                         except asyncio.TimeoutError:
                             result = {"date": date_str, "track_code": code, "track_name": cfg['name'],
                                       "status": "collection_error", "racecards": [], "html": "",
                                       "text_sample": "", "attempts": attempts + [{"url": cfg['url'],
-                                      "error_kind": "timeout", "error": "70 second track budget exceeded"}]}
+                                      "error_kind": "timeout", "error": f"{budget} second track budget exceeded"}]}
                         except Exception as exc:
                             # A parser/browser failure at one track must not cancel
                             # the other in-flight tracks in asyncio.gather.

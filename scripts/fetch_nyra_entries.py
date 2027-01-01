@@ -393,7 +393,7 @@ def get_nyra_entries(track_code: str, date_str: str | None = None) -> list[dict]
         track_code: "BEL", "AQU", or "SAR"
         date_str:   "YYYY-MM-DD" (defaults to today)
 
-    Returns list of race dicts, each with 'race', 'runners', 'track' keys.
+    Returns list of race dicts, each with 'race', 'runners', 'track', 'type' keys.
     """
     if track_code not in TRACKS:
         raise ValueError(f"Unknown NYRA track '{track_code}'. Valid: {list(TRACKS)}")
@@ -410,6 +410,8 @@ def get_nyra_entries(track_code: str, date_str: str | None = None) -> list[dict]
     for race in races:
         race["track"] = track_code
         race["track_name"] = TRACKS[track_code]["name"]
+        # NYRA cards are Thoroughbred-only; downstream coverage checks count the breed.
+        race["type"] = "Thoroughbred"
 
     print(f"  [{track_code}] Got {len(races)} race blocks")
     return races

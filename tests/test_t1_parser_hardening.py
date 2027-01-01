@@ -607,7 +607,7 @@ def test_transport_retry_uses_a_new_page_and_preserves_full_errors(monkeypatch):
 def test_blocked_track_recovers_from_independent_provider(monkeypatch):
     monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
     seen = []
-    async def fetch(context, url):
+    async def fetch(context, url, *, new_context=None):
         seen.append(url)
         html = EQB_CARD if url.startswith('https://www.equibase.com/') else 'Access Denied'
         error = None if html == EQB_CARD else 'blocked'
@@ -680,7 +680,7 @@ def test_usta_selects_requested_date_instead_of_latest_card(monkeypatch):
     index = """<h3>PLAINRIDGE PARK</h3><a href="racecardbytrack.cfm?race_card_id=99">October 27, 2026</a>
     <a href="racecardbytrack.cfm?race_card_id=1">Monday, October 26, 2026</a>"""
     seen = []
-    async def fetch(context, url):
+    async def fetch(context, url, *, new_context=None):
         seen.append(url)
         html = index if 'tracklist' in url else USTA_CARD
         return {'url': url, 'status_code': 200, 'html': html, 'text': collector.soup_text(html),
@@ -724,7 +724,7 @@ def test_empty_history_and_multiple_runners_round_trip(tmp_path, monkeypatch, pa
 def test_usta_absent_track_requires_a_current_provider_date(monkeypatch, known_day):
     index = '<select id="slctRaceDate"><option value="'+('2026-10-26' if known_day else '2026-09-01')+'"></option></select>'
     index += '<select id="slctTrackCode"><option value="PRc">PLAINRIDGE PARK</option></select>'
-    async def fetch(context, url):
+    async def fetch(context, url, *, new_context=None):
         return {'url': url, 'status_code': 200, 'html': index if 'tracklist' in url else '',
                 'text': '', 'error_kind': None, 'attempts': [{'url': url}]}
     monkeypatch.setattr(collector, 'fetch_page', fetch)
@@ -794,7 +794,7 @@ def test_one_track_exception_does_not_cancel_other_tracks(monkeypatch, failure_t
             return API()
         async def __aexit__(self, *args):
             pass
-    async def collect(context, code, cfg, day, *, attempts):
+    async def collect(context, code, cfg, day, *, attempts, new_context=None):
         attempts.append({'url': cfg['url'], 'phase': 'provider request'})
         if code == 'CT':
             raise failure_type('collector failed')
@@ -837,7 +837,7 @@ def test_desktop_rejects_wrong_provenance_and_results(html):
 
 
 def test_mobile_timeout_recovers_from_desktop_card(monkeypatch):
-    async def timeout(context, url):
+    async def timeout(context, url, *, new_context=None):
         return {'url': url, 'status_code': None, 'html': '', 'text': '', 'error_kind': 'timeout',
                 'attempts': [{'url': url, 'error_kind': 'timeout'}]}
     monkeypatch.setattr(collector, 'fetch_page', timeout)
@@ -851,7 +851,7 @@ def test_mobile_timeout_recovers_from_desktop_card(monkeypatch):
 
 
 def test_desktop_partial_card_is_not_published(monkeypatch):
-    async def timeout(context, url):
+    async def timeout(context, url, *, new_context=None):
         return {'url': url, 'status_code': None, 'html': '', 'text': '', 'error_kind': 'timeout',
                 'attempts': [{'url': url, 'error_kind': 'timeout'}]}
     monkeypatch.setattr(collector, 'fetch_page', timeout)
@@ -961,7 +961,7 @@ def test_drf_harness_rejects_wrong_dates_or_completed_cards(field, value):
 
 
 def test_usta_timeout_uses_independent_provider_before_desktop(monkeypatch):
-    async def timeout(context, url):
+    async def timeout(context, url, *, new_context=None):
         return {'url': url, 'status_code': None, 'html': '', 'text': '', 'error_kind': 'timeout',
                 'attempts': [{'url': url, 'error_kind': 'timeout'}]}
     races = collector._parse_drf_harness(DRF_CARD, 'YR', 'YON', ALL_TRACKS['YON'],

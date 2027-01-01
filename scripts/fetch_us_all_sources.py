@@ -4,6 +4,7 @@ Fetch US racecards from all implemented roadmap sources and produce one merged r
 Collection behavior:
   - T1 breeds run concurrently with bounded per-track collection.
   - Verified Equibase/USTA cards provide actual dated runners.
+  - TVG GraphQL entries fill whole missing track cards (US_TVG_ENTRIES_ALLOWED).
   - Fresh browser tabs isolate navigation failures; diagnostics retain full errors.
   - Generic track landing pages never count as racecards.
 
@@ -45,6 +46,7 @@ import requests
 from us_track_sources import EXTRA_TRACKS
 from us_track_collector import pull_tracks
 from us_track_turf_archive import fetch_turf_archive
+from us_track_tvg import fetch_tvg_entries
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -453,6 +455,7 @@ def _ingest_nyra(date_str: str) -> list:
                 race_copy.setdefault("course", race_copy.get("course") or track_code)
                 race_copy.setdefault("source", "T3-NYRA")
                 race_copy.setdefault("date", date_str)
+                race_copy.setdefault("type", "Thoroughbred")
                 races.append(race_copy)
     return races
 
@@ -546,6 +549,24 @@ def main() -> None:
     merged_races.extend(t2_tb_races)
     merged_races.extend(t2_h_races)
     merged_races.extend(t3_races)
+    tvg_report = {"status": "not_needed"}
+    tvg_races = []
+    if os.getenv("US_TVG_ENTRIES_ALLOWED", "").strip().lower() == "true":
+        tvg_report, tvg_candidates = fetch_tvg_entries(date_str)
+        # Same whole-card semantics as Turf Archive: retain the preferred source
+        # for every track that supplied runners; TVG only fills missing tracks.
+        primary_tracks = {r.get("track") for r in merged_races}
+        tvg_races = [r for r in tvg_candidates
+                     if r.get("track") and r["track"] not in primary_tracks
+                     and r.get("date") == date_str and r.get("runners")]
+        tvg_report["added_races"] = len(tvg_races)
+        tvg_report["primary_tracks_retained"] = sorted(
+            {r["track"] for r in tvg_candidates if r.get("track") in primary_tracks}
+        )
+        merged_races.extend(tvg_races)
+    else:
+        tvg_report = {"source": "TVG-entries", "status": "permission_not_configured"}
+    print(f"  TVG entries: {tvg_report['status']}, {len(tvg_races)} races")
     turf_archive_races = []
     turf_archive_report = {"status": "not_needed"}
     flat_source_errors = any(
@@ -576,6 +597,7 @@ def main() -> None:
         "t2_tb_races": len(t2_tb_races),
         "t2_h_races": len(t2_h_races),
         "t3_races": len(t3_races),
+        "tvg_races": len(tvg_races),
         "turf_archive_races": len(turf_archive_races),
         "total_races": len(merged_races),
     }
@@ -604,6 +626,7 @@ def main() -> None:
                 "t2_tb_races": 0,
                 "t2_h_races": 0,
                 "t3_races": 0,
+                "tvg_races": 0,
                 "total_races": len(previous_races),
             }
             fallback_used = True
@@ -638,6 +661,7 @@ def main() -> None:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "elapsed_seconds": round(time.monotonic() - t_start, 1),
         "pipeline_runs": {"t1_all": t1_pipeline_result, "nyra": nyra_result},
+        "tvg": tvg_report,
         "turf_archive": turf_archive_report,
         "groups": {"T1": t1_rows, "T2-TB": t2_tb_report, "T2-H": t2_h_report, "T3": t3_report},
         "source_counts": source_counts,
