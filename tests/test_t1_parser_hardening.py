@@ -605,8 +605,9 @@ def test_transport_retry_uses_a_new_page_and_preserves_full_errors(monkeypatch):
 
 
 def test_blocked_track_recovers_from_independent_provider(monkeypatch):
+    monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
     seen = []
-    async def fetch(context, url):
+    async def fetch(context, url, *, new_context=None):
         seen.append(url)
         html = EQB_CARD if url.startswith('https://www.equibase.com/') else 'Access Denied'
         error = None if html == EQB_CARD else 'blocked'
@@ -620,11 +621,66 @@ def test_blocked_track_recovers_from_independent_provider(monkeypatch):
     assert record['attempts'][0]['error_kind'] == 'blocked'
 
 
+def test_equibase_requests_require_permission(monkeypatch):
+    collector.reset_blocked_hosts()
+    monkeypatch.delenv('US_EQUIBASE_ALLOWED', raising=False)
+    requested = []
+    def http_get(url):
+        requested.append(url)
+        return 404, url, ''
+    monkeypatch.setattr(collector, '_http_get', http_get)
+    try:
+        record = asyncio.run(collector.collect_track(None, 'PRX', ALL_TRACKS['PRX'], '2026-10-26'))
+    finally:
+        collector.reset_blocked_hosts()
+    assert not any('equibase.com' in url for url in requested)
+    permission = [a for a in record['attempts'] if a.get('error_kind') == 'permission_not_configured']
+    assert {a['url'] for a in permission} == {
+        'https://tvg.equibase.com/static/entry/PRX102626USA-EQB.html',
+        'https://www.equibase.com/static/entry/PRX102626USA-EQB.html'}
+    assert record['status'] == 'collection_error' and record['racecards'] == []
+
+
+def test_equibase_requests_enabled_only_with_permission(monkeypatch):
+    collector.reset_blocked_hosts()
+    monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
+    requested = []
+    def http_get(url):
+        requested.append(url)
+        return 404, url, ''
+    monkeypatch.setattr(collector, '_http_get', http_get)
+    try:
+        asyncio.run(collector.collect_track(None, 'PRX', ALL_TRACKS['PRX'], '2026-10-26'))
+    finally:
+        collector.reset_blocked_hosts()
+    assert 'https://tvg.equibase.com/static/entry/PRX102626USA-EQB.html' in requested
+
+
+def test_blocked_host_stops_further_requests_in_run(monkeypatch):
+    collector.reset_blocked_hosts()
+    monkeypatch.setenv('US_EQUIBASE_ALLOWED', 'true')
+    requested = []
+    def http_get(url):
+        requested.append(url)
+        return 403, url, 'Access Denied'
+    monkeypatch.setattr(collector, '_http_get', http_get)
+    try:
+        first = asyncio.run(collector.collect_track(None, 'PRX', ALL_TRACKS['PRX'], '2026-10-26'))
+        second = asyncio.run(collector.collect_track(None, 'CT', ALL_TRACKS['CT'], '2026-10-26'))
+    finally:
+        collector.reset_blocked_hosts()
+    assert sum('tvg.equibase.com' in url for url in requested) == 1
+    assert sum('www.equibase.com' in url for url in requested) == 1
+    assert first['status'] == 'collection_error' and second['status'] == 'collection_error'
+    skipped = [a for a in second['attempts'] if a.get('transport') == 'circuit-breaker']
+    assert skipped and all(a['error_kind'] == 'blocked' for a in skipped)
+
+
 def test_usta_selects_requested_date_instead_of_latest_card(monkeypatch):
     index = """<h3>PLAINRIDGE PARK</h3><a href="racecardbytrack.cfm?race_card_id=99">October 27, 2026</a>
     <a href="racecardbytrack.cfm?race_card_id=1">Monday, October 26, 2026</a>"""
     seen = []
-    async def fetch(context, url):
+    async def fetch(context, url, *, new_context=None):
         seen.append(url)
         html = index if 'tracklist' in url else USTA_CARD
         return {'url': url, 'status_code': 200, 'html': html, 'text': collector.soup_text(html),
@@ -668,7 +724,7 @@ def test_empty_history_and_multiple_runners_round_trip(tmp_path, monkeypatch, pa
 def test_usta_absent_track_requires_a_current_provider_date(monkeypatch, known_day):
     index = '<select id="slctRaceDate"><option value="'+('2026-10-26' if known_day else '2026-09-01')+'"></option></select>'
     index += '<select id="slctTrackCode"><option value="PRc">PLAINRIDGE PARK</option></select>'
-    async def fetch(context, url):
+    async def fetch(context, url, *, new_context=None):
         return {'url': url, 'status_code': 200, 'html': index if 'tracklist' in url else '',
                 'text': '', 'error_kind': None, 'attempts': [{'url': url}]}
     monkeypatch.setattr(collector, 'fetch_page', fetch)
@@ -738,7 +794,7 @@ def test_one_track_exception_does_not_cancel_other_tracks(monkeypatch, failure_t
             return API()
         async def __aexit__(self, *args):
             pass
-    async def collect(context, code, cfg, day, *, attempts):
+    async def collect(context, code, cfg, day, *, attempts, new_context=None):
         attempts.append({'url': cfg['url'], 'phase': 'provider request'})
         if code == 'CT':
             raise failure_type('collector failed')
@@ -781,7 +837,7 @@ def test_desktop_rejects_wrong_provenance_and_results(html):
 
 
 def test_mobile_timeout_recovers_from_desktop_card(monkeypatch):
-    async def timeout(context, url):
+    async def timeout(context, url, *, new_context=None):
         return {'url': url, 'status_code': None, 'html': '', 'text': '', 'error_kind': 'timeout',
                 'attempts': [{'url': url, 'error_kind': 'timeout'}]}
     monkeypatch.setattr(collector, 'fetch_page', timeout)
@@ -795,7 +851,7 @@ def test_mobile_timeout_recovers_from_desktop_card(monkeypatch):
 
 
 def test_desktop_partial_card_is_not_published(monkeypatch):
-    async def timeout(context, url):
+    async def timeout(context, url, *, new_context=None):
         return {'url': url, 'status_code': None, 'html': '', 'text': '', 'error_kind': 'timeout',
                 'attempts': [{'url': url, 'error_kind': 'timeout'}]}
     monkeypatch.setattr(collector, 'fetch_page', timeout)
@@ -895,6 +951,22 @@ def test_drf_harness_preserves_identity_odds_and_actual_date():
     assert races[0]['purse'] == '15,000' and races[0]['type'] == 'Harness'
 
 
+def test_drf_harness_ignores_weather_track_mismatch_and_keeps_valid_races():
+    import copy
+    payload = copy.deepcopy(DRF_CARD)
+    payload['weather']['trackId'] = 'OTHER'
+    payload['races'].append({
+        'raceKey': {'trackId': 'YR', 'country': 'USA', 'raceNumber': 2},
+        'selectedDate': '10-27-2026', 'postTimeLong': 1793141100000,
+        'runners': [{'horseName': 'Wrong Date', 'programNumber': '1'}],
+    })
+
+    races = collector._parse_drf_harness(payload, 'YR', 'YON', ALL_TRACKS['YON'],
+                                          '2026-10-26', 'https://harness.drf.com/')
+
+    assert [race['race_number'] for race in races] == [1]
+
+
 @pytest.mark.parametrize('field,value', [('selectedDate', '10-27-2026'),
     ('postTimeLong', 1793141100000), ('hasResults', True), ('isCancelled', True)])
 def test_drf_harness_rejects_wrong_dates_or_completed_cards(field, value):
@@ -905,7 +977,7 @@ def test_drf_harness_rejects_wrong_dates_or_completed_cards(field, value):
 
 
 def test_usta_timeout_uses_independent_provider_before_desktop(monkeypatch):
-    async def timeout(context, url):
+    async def timeout(context, url, *, new_context=None):
         return {'url': url, 'status_code': None, 'html': '', 'text': '', 'error_kind': 'timeout',
                 'attempts': [{'url': url, 'error_kind': 'timeout'}]}
     races = collector._parse_drf_harness(DRF_CARD, 'YR', 'YON', ALL_TRACKS['YON'],

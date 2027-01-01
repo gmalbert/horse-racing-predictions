@@ -1,11 +1,15 @@
 """VPN routing regression tests; no Proton credentials or external requests."""
 
 import os
+from pathlib import Path
+import sys
 from types import SimpleNamespace
 from unittest.mock import Mock
 from urllib.error import URLError
 
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from scripts import run_with_vpn, vpn_egress
 from scripts.fetch_racecards_browser import _launch_context

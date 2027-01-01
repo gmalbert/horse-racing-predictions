@@ -29,6 +29,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from vpn_egress import browser_proxy_options
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 BASE_URL = "https://www.racingpost.com"
@@ -270,6 +272,24 @@ def scrape_race_odds(page, race_url):
 #  Main
 # ─────────────────────────────────────────────
 
+def _launch_browser(playwright, headed, proxy_url=None):
+    """Launch system Chrome, falling back to bundled Chromium.
+
+    When a VPN proxy is configured (RACING_POST_PROXY_URL), route the browser
+    through the selected exit; Playwright does not inherit HTTP_PROXY itself.
+    """
+    options = browser_proxy_options(proxy_url)
+    launch_kwargs = dict(
+        headless=not headed,
+        args=['--disable-blink-features=AutomationControlled', *options.get('args', [])],
+        **({'proxy': options['proxy']} if options.get('proxy') else {}),
+    )
+    try:
+        return playwright.chromium.launch(channel='chrome', **launch_kwargs)
+    except Exception:
+        return playwright.chromium.launch(**launch_kwargs)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Scrape Racing Post odds")
     parser.add_argument("--date", help="YYYY-MM-DD (default: tomorrow)")
@@ -305,16 +325,7 @@ def main():
     all_odds = []
 
     with sync_playwright() as p:
-        # Prefer system Chrome (channel='chrome') as it is less identifiable.
-        # Fall back to bundled Chromium if Chrome is not installed.
-        launch_kwargs = dict(
-            headless=args.headless,
-            args=['--disable-blink-features=AutomationControlled'],
-        )
-        try:
-            browser = p.chromium.launch(channel='chrome', **launch_kwargs)
-        except Exception:
-            browser = p.chromium.launch(**launch_kwargs)
+        browser = _launch_browser(p, not args.headless)
 
         context = browser.new_context(
             viewport={"width": 1920, "height": 1080},

@@ -31,6 +31,11 @@ try:
 except ImportError:
     from fetch_racecards import build_racecard_from_html
 
+try:
+    from .vpn_egress import browser_proxy_options
+except ImportError:
+    from vpn_egress import browser_proxy_options
+
 
 BASE_URL = "https://www.racingpost.com"
 RACE_PATH_RE = re.compile(
@@ -355,8 +360,12 @@ def _write_validated_snapshot(date_str: str, racecards: Dict[str, Any], output_d
     return output_path
 
 
-def _launch_context(playwright, headless: bool, profile_dir: Optional[str]):
-    launch_options = {"headless": headless, "channel": "chrome"}
+def _launch_context(playwright, headless: bool, profile_dir: Optional[str], proxy_url: Optional[str] = None):
+    # Playwright does not inherit HTTP_PROXY; route through the selected VPN exit
+    # when one is configured (explicit argument wins over RACING_POST_PROXY_URL).
+    proxy_options = browser_proxy_options(proxy_url)
+    routed = {key: proxy_options[key] for key in ("proxy", "args") if key in proxy_options}
+    launch_options = {"headless": headless, "channel": "chrome", **routed}
     if profile_dir:
         profile_path = Path(profile_dir).expanduser().resolve()
         profile_path.mkdir(parents=True, exist_ok=True)
@@ -368,7 +377,7 @@ def _launch_context(playwright, headless: bool, profile_dir: Optional[str]):
     try:
         browser = playwright.chromium.launch(**launch_options)
     except Exception:
-        browser = playwright.chromium.launch(headless=headless)
+        browser = playwright.chromium.launch(headless=headless, **routed)
     return browser.new_context(locale="en-GB", timezone_id="Europe/London"), browser
 
 

@@ -16,6 +16,26 @@ DAY = '2026-12-24'
 WORKFLOW = Path(__file__).resolve().parents[1] / '.github/workflows/us_ingestion_guardrails.yml'
 
 
+def _working_bash():
+    """Find a bash that preserves '$name' expansions.
+
+    The WindowsApps WSL stub silently empties '$name' references in its -c
+    argument, so probe each candidate before trusting it.
+    """
+    candidates = [shutil.which('bash')]
+    for program_files in (os.environ.get('PROGRAMFILES'), os.environ.get('PROGRAMFILES(X86)')):
+        if program_files:
+            candidates.append(str(Path(program_files) / 'Git' / 'bin' / 'bash.exe'))
+    for candidate in candidates:
+        if not candidate or not Path(candidate).exists():
+            continue
+        probe = subprocess.run([candidate, '-c', 'v=5; [ "$v" = 5 ] && echo ok'],
+                               text=True, capture_output=True)
+        if probe.returncode == 0 and probe.stdout.strip() == 'ok':
+            return candidate
+    return None
+
+
 @pytest.mark.parametrize('pipeline_code,stderr,errors,fallback,expected,status', [
     (0, '', [], False, 2, 'no_fresh_cards'),
     (1, '', [], False, 1, 'collection_failed'),
@@ -60,7 +80,7 @@ def test_completed_collection_distinguishes_unavailable_from_crash(
 
 
 def test_today_predictions_precede_preview_and_publication_is_gated():
-    workflow = WORKFLOW.read_text()
+    workflow = WORKFLOW.read_text(encoding='utf-8')
     names = ['Build US all-sources racecards — today', 'Validate US ingestion guardrails',
              'Audit US odds coverage', 'Generate US predictions — today',
              'Build US all-sources racecards — tomorrow', "Validate tomorrow's US ingestion",
@@ -79,10 +99,10 @@ def test_today_predictions_precede_preview_and_publication_is_gated():
 
 @pytest.mark.parametrize('status', [0, 1, 2, 4, 124])
 def test_actual_tomorrow_shell_step(tmp_path, status):
-    bash = shutil.which('bash')
+    bash = _working_bash()
     if not bash:
-        pytest.skip('Actions shell test requires Bash')
-    workflow = WORKFLOW.read_text()
+        pytest.skip('Actions shell test requires a Bash that preserves $name expansions')
+    workflow = WORKFLOW.read_text(encoding='utf-8')
     step = workflow.split('      - name: Build US all-sources racecards — tomorrow\n', 1)[1].split('      - name:', 1)[0]
     script = textwrap.dedent(step.split('        run: |\n', 1)[1])
     script = script.replace('${{ steps.dates.outputs.tomorrow }}', DAY)

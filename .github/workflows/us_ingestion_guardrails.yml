@@ -30,6 +30,10 @@ jobs:
     env:
       # Enable only after confirming rights to use and publish this provider's data.
       US_TURF_ARCHIVE_ALLOWED: ${{ vars.US_TURF_ARCHIVE_ALLOWED }}
+      # Equibase collection stays off without expressly authorized automated access.
+      US_EQUIBASE_ALLOWED: ${{ vars.US_EQUIBASE_ALLOWED }}
+      # TVG (FanDuel Racing) GraphQL entries; unauthenticated but gated the same way.
+      US_TVG_ENTRIES_ALLOWED: ${{ vars.US_TVG_ENTRIES_ALLOWED }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

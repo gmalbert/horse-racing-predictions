@@ -8,9 +8,14 @@ additional-source groups use `us_track_collector.py`.
 
 Thoroughbred and quarter-horse collectors request the dated Equibase full card
 on `tvg.equibase.com`, with `www.equibase.com` and the official track page as
-fallbacks. Harness collectors use USTA's mobile track listing, select the link
-whose text matches the requested full date, and load that card. They do not
-invent an API endpoint or assume that a track's homepage contains runners.
+fallbacks. Equibase requests only happen when `US_EQUIBASE_ALLOWED=true`; see
+"Equibase access control" below. When the Equibase/USTA path yields nothing,
+the all-sources merge can fill whole missing track cards from Turf Archive or
+TVG's GraphQL entries API; see the December 2026 and January 2027 sections.
+Harness collectors use USTA's mobile track
+listing, select the link whose text matches the requested full date, and load
+that card. They do not invent an API endpoint or assume that a track's homepage
+contains runners.
 
 Verified source examples:
 
@@ -31,7 +36,9 @@ is disabled for the affected servers. TLS verification remains enabled.
 Access-denied responses switch to independent public sources. They are not
 retried indefinitely.
 
-Each track has a 70-second budget and at most seven candidate URLs. Each breed
+Each track has a 70-second budget — 100 seconds on Equibase tracks, where the
+challenge handshake can spend up to a minute across fresh sessions — and at
+most seven candidate URLs. Each breed
 collects at most three tracks concurrently, and the master pipeline runs the
 three breeds concurrently. Discovered links rank dated entries ahead of general
 entry pages; results, news, purchases and unrelated domains are excluded or
@@ -61,6 +68,29 @@ drift checks.
 Empty canonical outputs retain CSV headers. Blank legacy history CSVs can be
 read and repaired by a subsequent append, and runner identity is included in
 deduplication so runners in the same race do not overwrite one another.
+
+## Equibase access control
+
+Equibase collection is opt-in. Requests to `*.equibase.com` are made only when
+`US_EQUIBASE_ALLOWED=true` (or the repository Actions variable of the same
+name); otherwise no network request is made and the attempt is recorded as
+`permission_not_configured`. The gate sits in `us_track_collector.fetch_page`,
+so discovered links cannot bypass it.
+
+A confirmed block from any host (HTTP 401/403 or an anti-bot page) opens a
+circuit for that host for the remainder of the collection run: later requests
+to the same host are skipped and recorded as `blocked` instead of requesting
+it again. Equibase interstitials are classified before the circuit opens: a
+pending challenge is polled within the same session, and a pinned rejection
+retries in fresh browser contexts; only exhausted sessions record `blocked`.
+DNS failures stay diagnostic (`dns`) and do not open the circuit.
+The circuit resets at the start of each `pull_tracks` run.
+
+The TVG historical-results workflow (`fetch_tvg_results.py`) calls
+`api.tvg.com`, not an Equibase host, so the flag does not apply there. The
+legacy `equibase_scraper.py` and `fetch_equibase_*` scripts are not scheduled
+by any workflow; the Equibase parser remains available for offline
+regression tests and any future expressly authorized feed.
 
 ## Verification on October 25, 2026
 
@@ -168,3 +198,57 @@ Other options:
   (US/Canada bundle advertised at EUR 79/month). It provides fixed market
   prices rather than assured track morning lines. Verify the exact fields
   and redistribution scope before buying or integrating.
+
+## January 1, 2027: TVG entries and Equibase challenge hardening
+
+The Equibase recovery investigation confirmed two facts. The
+`tvg.equibase.com` mirror no longer resolves (NXDOMAIN), and
+`www.equibase.com` sits behind an Imperva/Incapsula WAF that issues a verdict
+per browser session: roughly one session in three reaches the real card, the
+rest receive a "Pardon Our Interruption" interstitial, and a pinned rejection
+answers "Request unsuccessful. Incapsula incident ID". Retries from the same
+session do not help; fresh sessions and changing egress IPs do.
+
+`us_track_collector.py` now classifies those interstitials instead of treating
+them as blocks. A pending challenge is polled for up to `EQUIBASE_CHALLENGE_WAIT`
+(15 s) inside the same session; a pinned rejection retries in up to
+`EQUIBASE_CHALLENGE_RETRIES` (2) additional fresh browser contexts, each closed
+after use. Only exhausted sessions record `blocked` and open the host circuit,
+so a transient WAF verdict no longer forfeits a whole collection run. Equibase
+tracks get a 100-second budget for the handshake. All browser launches
+(`us_track_collector.pull_tracks`, `fetch_racecards_browser._launch_context`,
+`scrape_rp_odds._launch_browser`) route through `vpn_egress.browser_proxy_options()`
+when `RACING_POST_PROXY_URL` is set — the Gluetun WireGuard loopback proxies
+(127.0.0.1:18881–18883), periodically rotated the same way as the other repos'
+VPN setups. Equibase's per-session verdicts make the rotating egress the
+practical local route; GitHub-hosted runners remain unverified against the WAF.
+
+The independent feed is TVG's public GraphQL entries API
+(`scripts/us_track_tvg.py`, `https://api.tvg.com/cosmo/v1/graphql`, profile
+`PORT-Generic`, unauthenticated, `Origin`/`Referer` `https://www.tvg.com`).
+TVG — FanDuel Racing — renders the same dated racecards its site shows, for
+Thoroughbred and Harness cards alike, and `fetch_tvg_results.py` already
+depends on the endpoint. The adapter maps each race to the canonical contract
+and absorbs TVG's shapes: `number` arrives as a String, `purse` as a float,
+integer odds as `{numerator, denominator: null}` (rendered `20/1` for the
+strict fractional parser), Northfield appears as track code `NFL` (aliased to
+the registry's `NTH`), and GT3/SX5 pick-N specials are excluded as unknown
+tracks. Status, breed and Eastern-day filters drop off-the-board, finished,
+cancelled and other-day cards; harness runners carry the driver in `driver`
+and leave `draw`/`weight` empty when TVG omits them.
+
+The merge fills whole missing track cards only — a track already served by
+NYRA, T1–T3 keeps its preferred source — with the same semantics as Turf
+Archive, gated by `US_TVG_ENTRIES_ALLOWED` at both the adapter and the call
+site. `fetch_nyra_entries.py` now stamps `"type": "Thoroughbred"` on its
+races (and `_ingest_nyra` backfills it), so the validator's Thoroughbred
+source checks see NYRA cards instead of skipping them.
+
+Verified live on January 1, 2027: 71 races / 618 runners across Belmont,
+Fair Grounds, Gulfstream, Oaklawn, Tampa Bay and Turf Paradise (Thoroughbred)
+plus Northfield Park (Harness); morning-line coverage 618/618; GT3/SX5
+excluded. Offline regressions: `tests/test_tvg_entries.py` (mapping, gates,
+merge integration) and `tests/test_equibase_challenge.py` (classification,
+fresh-context retries, proxy-aware launch). The workflow env wires
+`US_TVG_ENTRIES_ALLOWED` from the same-named repository variable; the gate
+defaults off like the others. SportStatsAPI was set aside for now.
