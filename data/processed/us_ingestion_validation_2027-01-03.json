@@ -1,0 +1,61 @@
+{
+  "date": "2027-01-03",
+  "generated_at_utc": "2027-01-02T13:40:22.182954+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "racecards_file_exists",
+      "ok": true,
+      "message": "data/raw/us_racecards_2027-01-03.json"
+    },
+    {
+      "name": "source_report_exists",
+      "ok": true,
+      "message": "data/raw/us_source_report_2027-01-03.json"
+    },
+    {
+      "name": "min_total_races",
+      "ok": true,
+      "message": "79 >= 8"
+    },
+    {
+      "name": "min_total_runners",
+      "ok": true,
+      "message": "685 >= 50"
+    },
+    {
+      "name": "min_ml_odds_coverage",
+      "ok": true,
+      "message": "99.6% >= 50.0%"
+    },
+    {
+      "name": "coverage_drift_guard",
+      "ok": true,
+      "message": "today=79 vs median=20.5, min_allowed=10.2"
+    },
+    {
+      "name": "harness_source_coverage",
+      "ok": true,
+      "message": "15 harness races; collection failures: none"
+    },
+    {
+      "name": "thoroughbred_source_coverage",
+      "ok": true,
+      "message": "64 Thoroughbred races; collection failures: CBY, CD, CT, DMR, ELP, FG, GP, HOU, KEE, LS, MNR, MTH, OP, PEN, PID, PRX, SA, TAM"
+    },
+    {
+      "name": "source_report_total_matches_racecards",
+      "ok": true,
+      "message": "report_total=79, racecards_total=79"
+    }
+  ],
+  "metrics": {
+    "total_races": 79,
+    "total_runners": 685,
+    "unique_tracks": 8,
+    "runners_with_ml_odds": 682,
+    "ml_odds_coverage": 0.9956204379562044,
+    "historical_median_total_races": 20.5
+  },
+  "alerts": []
+}
